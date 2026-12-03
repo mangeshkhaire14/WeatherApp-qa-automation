@@ -1,0 +1,7 @@
+[
+  {"case_id": "UC02-01", "summary": "Add a five-day weather forecast for each searched city.", "expected_classification": "feature"},
+  {"case_id": "UC02-02", "summary": "Forecast endpoint returns HTTP 500 for an unknown city instead of a client error.", "expected_classification": "bug"},
+  {"case_id": "UC02-03", "summary": "Improve the forecast card layout on small screens.", "expected_classification": "enhancement"},
+  {"case_id": "UC02-04", "summary": "Replace duplicated cache key construction with the shared cache manager.", "expected_classification": "technical_debt"},
+  {"case_id": "UC02-05", "summary": "Change the forecast behavior.", "expected_classification": "unknown"}
+]

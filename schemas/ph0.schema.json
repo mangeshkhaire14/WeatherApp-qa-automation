@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ph0.schema.json",
+  "title": "Ph0 classification artifact",
+  "type": "object",
+  "required": ["ticket_id", "classification", "confidence", "findings", "decisions_needed"],
+  "additionalProperties": false,
+  "properties": {
+    "ticket_id": {"type": "string", "minLength": 1},
+    "classification": {"type": "string", "enum": ["feature", "bug", "enhancement", "technical_debt", "unknown"]},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["finding", "source_refs"],
+        "additionalProperties": false,
+        "properties": {
+          "finding": {"type": "string", "minLength": 1},
+          "source_refs": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "decisions_needed": {"type": "array", "items": {"type": "string"}}
+  }
+}

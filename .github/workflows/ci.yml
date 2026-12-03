@@ -1,0 +1,61 @@
+name: QA Automation Quality Gate
+
+on:
+  push:
+    branches: [main, develop, claude_capstone]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    env:
+      WEATHER_API_KEY: DEMO_MODE
+      OPENWEATHER_API_KEY: DEMO_MODE
+      WEATHERAPP_SRC: ${{ github.workspace }}/sut/src
+
+    steps:
+      - name: Checkout QA automation
+        uses: actions/checkout@v4
+
+      - name: Checkout WeatherApp system under test
+        uses: actions/checkout@v4
+        with:
+          repository: mangeshkhaire14/WeatherAppAIDemo
+          ref: main
+          path: sut
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install test and quality dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Run unit and API contract tests three times
+        run: |
+          for run in 1 2 3; do
+            echo "Test run ${run}/3"
+            python -m pytest tests --cov=qa_pipeline --cov=hooks --cov-report=term-missing
+          done
+
+      - name: Check test quality
+        run: python -m scripts.check_test_quality tests
+
+      - name: Lint Python
+        run: python -m flake8 qa_pipeline hooks scripts evals tests --count --max-line-length=127
+
+      - name: Run Bandit
+        run: python -m bandit -r qa_pipeline hooks scripts evals -ll
+
+      - name: Scan repository for secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

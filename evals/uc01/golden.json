@@ -1,0 +1,32 @@
+[
+  {
+    "case_id": "UC01-01",
+    "story": "The page should load quickly and be easy to use.",
+    "expected_vague_terms": ["quickly", "easy to use"],
+    "decisions_needed": true
+  },
+  {
+    "case_id": "UC01-02",
+    "story": "Return HTTP 400 when the city field is blank.",
+    "expected_vague_terms": [],
+    "decisions_needed": false
+  },
+  {
+    "case_id": "UC01-03",
+    "story": "The service must be reliable during normal usage.",
+    "expected_vague_terms": ["reliable", "normal usage"],
+    "decisions_needed": true
+  },
+  {
+    "case_id": "UC01-04",
+    "story": "Provide intuitive controls for a user to switch cities.",
+    "expected_vague_terms": ["intuitive"],
+    "decisions_needed": true
+  },
+  {
+    "case_id": "UC01-05",
+    "story": "Show relevant forecast information in a reasonable time.",
+    "expected_vague_terms": ["relevant", "reasonable time"],
+    "decisions_needed": true
+  }
+]
