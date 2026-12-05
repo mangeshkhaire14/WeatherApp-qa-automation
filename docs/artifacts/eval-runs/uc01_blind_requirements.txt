@@ -1,0 +1,10 @@
+UC01-01: The page should load quickly and be easy to use.
+UC01-02: Return HTTP 400 when the city field is blank.
+UC01-03: The service must be reliable during normal usage.
+UC01-04: Provide intuitive controls for a user to switch cities.
+UC01-05: Show relevant forecast information in a reasonable time.
+UC01-06: The forecast should be displayed appropriately on common devices.
+UC01-07: Return HTTP 404 when the city is not found by the forecast service.
+UC01-08: The forecast response contains exactly five daily entries.
+UC01-09: Each daily entry shows a high and a low temperature in degrees Celsius.
+UC01-10: Requests with latitude outside -90 to 90 return HTTP 400 before any upstream call.

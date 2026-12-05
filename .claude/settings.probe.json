@@ -1,0 +1,20 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+        "hooks": [{ "type": "command", "command": "py -m hooks.write_guard --agent classify-and-plan" }]
+      },
+      {
+        "matcher": "mcp__claude_ai_EPAM_Jira__.*|Bash",
+        "hooks": [{ "type": "command", "command": "py -m hooks.approval_gate" }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [{ "type": "command", "command": "py -m hooks.trace" }]
+      }
+    ]
+  }
+}

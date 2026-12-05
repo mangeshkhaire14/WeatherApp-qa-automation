@@ -121,3 +121,36 @@ Do not treat passing unit tests as proof that Claude Code accepts these event/re
 - Exact Claude model IDs, prices, template telemetry mapping, hook schema compatibility, Jira/Confluence authorization, and mentor approval are pending.
 - The current `write_guard.py` is a policy hook, not an operating-system sandbox. Claude hook registration must cover every tool capable of writes, and the behavior must be tested with actual tool definitions.
 - The current hook tests establish local handler behavior only. Real Claude-generated traces, approval logs, cost reports, and end-to-end artifacts are still required.
+
+## Resume Point (2026-12-03)
+
+- Branch `claude_capstone` pushed to `origin` (from `main` @ 70f14cf). Phase 0 and Phase 1 work is **uncommitted**.
+- Template cloned at `../claude-stlc-plugin-template` (commit 7bbc141). Stage 0 not done: `/mcp` Atlassian auth, plugin install, `/onboarding`, `/tech-onboarding`, Windows `python3` fix (0.4), model pins (0.5).
+- Phase 0 and Phase 1 drafted manually for story WAFC-1 in `docs/artifacts/WAFC-1/`. Not a plugin run.
+  - `ph0_classification.json`: Story, medium confidence. Awaiting user confirmation.
+  - `ph1_test_plan.md`: 20 scenarios. Open Questions await the user's interview answers and the FR-6 vs NFR-2 decision.
+- Schema and tooling changes: `schemas/ph0.schema.json` now uses template shape; `REQUIRED_PLAN_SECTIONS` uses template Phase 1 headings. pytest 33 passed.
+- Next: user confirms Phase 0; user answers Phase 1 questions; then finalize plan, commit, and proceed to Stage 0 when the interactive steps are available.
+- Added root `CLAUDE.md` and `.claude/settings.json` (deny `.env`, deny edits/writes to `../WeatherAppAIDemo/**`). Deny-rule syntax for `../` paths is unverified. `.claude/settings.json` still contains a no-op line `Read(./.env.example.local)` that should be removed (the removal edit was denied; user to decide).
+- Stage 0 still pending. Plugin install per template README is unverified: try `/plugin marketplace add https://git.epam.com/aicoe/claude-stlc-plugin-template.git` first, else load the local clone at `../claude-stlc-plugin-template`.
+
+## Status (2026-12-04, supersedes the resume point above where they differ)
+
+Built, tested locally (86 tests, flake8 0, bandit clean):
+- Phase 0/1 coordinator agent `classify-and-plan` and its skill. Subagents for UC-01 to UC-06 are defined under `.claude/agents/ph01-*.md`.
+- Deterministic layer: verbatim checks, classification and risk rules, test-plan checker, RTM, change impact, state, Phase 0/1 gate.
+- Requirement extraction from any story layout: `qa_pipeline/extract_requirements.py` and `scripts/extract_requirements.py`.
+- Hooks `write_guard`, `approval_gate`, `trace`, with `write_guard --agent <name>` for hardcoded agent identity. Simulated handler checks pass; the live probe has not run.
+- Probe config `.claude/settings.probe.json`, loaded only with `claude --settings .claude/settings.probe.json`. The project `.claude/settings.json` is unchanged.
+
+Not yet verified:
+- The live hook event format and the `--settings` flag behaviour in Claude Code (the probe checks both).
+- The coordinator and subagents run end to end as registered agents. Only a general-purpose stand-in has run the test-plan step.
+- A second story, to check the pipeline is not tuned to WAFC-1.
+
+Decisions still open:
+- WAFC-1 Phase 0 confirmation (the state file shows "classification completed" before the user confirmed it; to be confirmed during the end-to-end test).
+- Risk escalation on WAFC-1 from the "credential" keyword (kept high pending review).
+- Whether open questions alone flag a requirement for decision (currently yes).
+
+Next: run the probe (`docs/hook-registration-proposal.md`), then test the agent one step at a time (`docs/agent-test-plan.md`). Nothing is committed or pushed.

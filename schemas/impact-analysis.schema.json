@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "impact-analysis.schema.json",
+  "title": "UC-04 change impact analysis (facts and labelled inferences kept apart)",
+  "type": "object",
+  "required": ["ticket", "range", "facts", "components", "inferences", "tests_to_rerun", "unmapped_files", "summary"],
+  "additionalProperties": false,
+  "properties": {
+    "ticket": {"type": "string", "minLength": 1},
+    "range": {"type": "string", "minLength": 1},
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["statement", "source_ref"],
+        "additionalProperties": false,
+        "properties": {
+          "statement": {"type": "string", "minLength": 1},
+          "source_ref": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "changed_files"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "changed_files": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "inferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["statement", "basis_refs", "confidence"],
+        "additionalProperties": false,
+        "properties": {
+          "statement": {"type": "string", "minLength": 1},
+          "basis_refs": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "confidence": {"type": "string", "enum": ["low", "medium", "high"]}
+        }
+      }
+    },
+    "tests_to_rerun": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["test_path", "reason", "link_type", "source_refs"],
+        "additionalProperties": false,
+        "properties": {
+          "test_path": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1},
+          "link_type": {"type": "string", "enum": ["inferred", "exact"]},
+          "source_refs": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "unmapped_files": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "summary": {
+      "type": "object",
+      "required": ["changed_file_count", "component_count", "unmapped_file_count"],
+      "additionalProperties": false,
+      "properties": {
+        "changed_file_count": {"type": "integer", "minimum": 0},
+        "component_count": {"type": "integer", "minimum": 0},
+        "unmapped_file_count": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "ticket": "EPMCDMETST-60427",
+  "ticket_type": "Story",
+  "confidence": "high",
+  "rationale": "Template rules in order: issuetype is Story (not Epic); priority is High (not Highest) and no hotfix or prod-down label; issuetype is not Bug, so Story. UC-02 change type feature with confidence 0.8 mapped to high (0.8 or above is high, 0.6 or above is medium). Not routed to a human.",
+  "phase_set": ["classification", "test-plan", "test-cases", "test-case-review", "automation-generate", "automation-review", "fix-comments", "execute", "self-heal", "ptr"],
+  "epic_children": [],
+  "source": "jira-mcp",
+  "summary": "Add 5-Day Weather Forecast with Daily Min/Max and Conditions",
+  "description": "As a user, I want to see a 5-day weather forecast so that I can plan activities and travel ahead of time. The forecast should display daily min/max temperatures, weather conditions, and icons, from OpenWeatherMap's forecast API, in live and demo modes, respecting the units preference and cached like current weather.",
+  "findings": [
+    {
+      "finding": "Ticket type Story: issuetype is Story, priority is High, labels do not include hotfix or prod-down, and there is no Epic link.",
+      "source_refs": ["jira-mcp:issue_type", "jira-mcp:priority", "jira-mcp:labels"]
+    },
+    {
+      "finding": "Change type is a feature: a new 5-day forecast capability that integrates an external API and supports live and demo modes.",
+      "source_refs": ["jira-mcp:description"]
+    },
+    {
+      "finding": "Current weather must keep working when the forecast fails, which bounds the impact of a forecast defect.",
+      "source_refs": ["jira-mcp:description"]
+    }
+  ],
+  "decisions_needed": [
+    "AC1 leaves the endpoint shape open: POST /forecast or integration into /weather. Decide before test design.",
+    "AC9 'Forecast icons are displayed correctly for each day' has no observable check (requirement review score 2). Decide the check."
+  ]
+}

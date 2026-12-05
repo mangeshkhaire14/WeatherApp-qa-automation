@@ -1,0 +1,67 @@
+{
+  "FR-1": {
+    "testability_score": 4,
+    "ambiguous_phrases": [],
+    "open_questions": ["What is shown in the forecast area when the forecast request fails or no city is selected?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": "PROPOSAL: The system shall display a 5-day weather forecast below the current weather card when a city is searched or selected. (Only the open question above needs an answer; no wording change proposed.)"
+  },
+  "FR-2": {
+    "testability_score": 2,
+    "ambiguous_phrases": [{"phrase": "daily summaries", "quote": "into daily summaries"}],
+    "open_questions": [
+      "Which fields make up a daily summary?",
+      "How are the 3-hour entries combined into one day (for example minimum and maximum temperature)? Confirm the aggregation rule."
+    ],
+    "missing_acceptance_criteria": true,
+    "suggested_rewrite": "PROPOSAL: The system shall aggregate OpenWeatherMap 5-day/3-hour forecast API data into daily summaries, where each daily summary contains [fields to be confirmed]."
+  },
+  "FR-3": {
+    "testability_score": 3,
+    "ambiguous_phrases": [{"phrase": "mock forecast data", "quote": "provide mock forecast data"}],
+    "open_questions": ["Which fields does the mock forecast data contain, and how is it made available to tests and demo mode?"],
+    "missing_acceptance_criteria": true,
+    "suggested_rewrite": "PROPOSAL: The system shall provide mock forecast data for testing and demo purposes, in the same shape as the forecast response [shape to be confirmed]."
+  },
+  "FR-4": {
+    "testability_score": 2,
+    "ambiguous_phrases": [
+      {"phrase": "responsively", "quote": "display forecast cards responsively"},
+      {"phrase": "all device sizes", "quote": "across all device sizes"}
+    ],
+    "open_questions": ["Which viewport widths define the device sizes that must be supported?", "What does the card layout look like at each size?"],
+    "missing_acceptance_criteria": true,
+    "suggested_rewrite": "PROPOSAL: The system shall display forecast cards in a layout that adapts to [device sizes or viewport widths to be confirmed]."
+  },
+  "FR-5": {
+    "testability_score": 4,
+    "ambiguous_phrases": [],
+    "open_questions": ["When must the loading indicator disappear: on success, on failure, or both?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": "PROPOSAL: The system shall display a loading indicator while fetching forecast data, and hide it when the fetch completes or fails. (Confirm the hide rule.)"
+  },
+  "FR-6": {
+    "testability_score": 1,
+    "ambiguous_phrases": [{"phrase": "gracefully", "quote": "handle API failures gracefully"}],
+    "open_questions": [
+      "What does the user see when an API call fails (message text, placeholder, or retry option)?",
+      "Which failures are in scope (for example timeout, invalid key, rate limit, city not found)?"
+    ],
+    "missing_acceptance_criteria": true,
+    "suggested_rewrite": "PROPOSAL: The system shall show [user-visible error behaviour to be confirmed] when an API request fails, and shall not display stale or empty forecast data as if it were current [to be confirmed]."
+  },
+  "FR-7": {
+    "testability_score": 2,
+    "ambiguous_phrases": [{"phrase": "to reduce API calls", "quote": "cache forecast data to reduce API calls"}],
+    "open_questions": ["How long is forecast data kept in the cache before it is refetched?", "What reduction in API calls is expected, and how is it measured?"],
+    "missing_acceptance_criteria": true,
+    "suggested_rewrite": "PROPOSAL: The system shall cache forecast data for [cache lifetime to be confirmed] and serve cached data within that lifetime instead of calling the API again."
+  },
+  "FR-8": {
+    "testability_score": 3,
+    "ambiguous_phrases": [{"phrase": "when forecast data was last fetched", "quote": "display when forecast data was last fetched"}],
+    "open_questions": ["What format and time zone should the last-fetched time use?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": "PROPOSAL: The system shall display the time at which forecast data was last fetched, in [format and time zone to be confirmed]."
+  }
+}

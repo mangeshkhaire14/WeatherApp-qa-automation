@@ -1,0 +1,62 @@
+[
+  {
+    "question_id": "UC03-01",
+    "status": "answered",
+    "answer": "The forecast endpoint returns HTTP 503 when the forecast status is not success.",
+    "citations": [{"doc_id": "kb/sut_forecast_notes.md", "heading": "Forecast endpoint", "quote": "HTTP 200 when the forecast status is success and HTTP 503 otherwise"}]
+  },
+  {
+    "question_id": "UC03-02",
+    "status": "answered",
+    "answer": "The default forecast cache lifetime is 10800 seconds (3 hours).",
+    "citations": [{"doc_id": "kb/sut_forecast_notes.md", "heading": "Cache lifetime", "quote": "defaults to 10800 seconds, which is 3 hours"}]
+  },
+  {
+    "question_id": "UC03-03",
+    "status": "answered",
+    "answer": "5 failures open the OpenWeatherMap circuit breaker.",
+    "citations": [{"doc_id": "kb/sut_forecast_notes.md", "heading": "Circuit breaker", "quote": "opens after 5 failures"}]
+  },
+  {
+    "question_id": "UC03-04",
+    "status": "answered",
+    "answer": "The aggregation engine produces up to 5 daily summaries for a city.",
+    "citations": [{"doc_id": "kb/sut_forecast_notes.md", "heading": "Aggregation", "quote": "converts 3-hour slots into up to 5 daily summaries"}]
+  },
+  {
+    "question_id": "UC03-05",
+    "status": "answered",
+    "answer": "When WEATHER_API_KEY is not set, its default value is DEMO_MODE.",
+    "citations": [{"doc_id": "kb/sut_forecast_notes.md", "heading": "Demo mode", "quote": "the key defaults to DEMO_MODE"}]
+  },
+  {
+    "question_id": "UC03-06",
+    "status": "answered",
+    "answer": "Zero blocker defects may be open at sign-off.",
+    "citations": [{"doc_id": "kb/qa_standards.md", "heading": "Defect severity", "quote": "Blocker defects must be zero before sign-off"}]
+  },
+  {
+    "question_id": "UC03-07",
+    "status": "not_found",
+    "answer": "",
+    "citations": []
+  },
+  {
+    "question_id": "UC03-08",
+    "status": "not_found",
+    "answer": "",
+    "citations": []
+  },
+  {
+    "question_id": "UC03-09",
+    "status": "not_found",
+    "answer": "",
+    "citations": []
+  },
+  {
+    "question_id": "UC03-10",
+    "status": "not_found",
+    "answer": "",
+    "citations": []
+  }
+]

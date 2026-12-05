@@ -1,0 +1,60 @@
+{
+  "ticket": "WAFC-1",
+  "ticket_type": "Story",
+  "confidence": "medium",
+  "rationale": "No Jira issue (manual text intake). Template rules: not Epic; no hotfix priority or label; not labelled Bug; so Story. Confidence medium because issuetype, priority and labels were not read from Jira.",
+  "phase_set": ["classification", "test-plan", "test-cases", "test-case-review", "automation-generate", "automation-review", "fix-comments", "execute", "self-heal", "ptr"],
+  "epic_children": [],
+  "source": "manual-text",
+  "summary": "Multi-Day Weather Forecast (User Story 1): 5-day forecast below current weather",
+  "description": "Show a 5-day forecast from OpenWeatherMap /forecast (3-hour data aggregated to daily high/low and most severe condition), with demo-mode data, responsive cards, loading and error states, a 3-hour per-city cache and a last-updated timestamp.",
+  "findings": [
+    {
+      "finding": "Classified as Story: the intake is a user story with acceptance criteria and no defect, hotfix or epic markers.",
+      "source_refs": ["docs/artifacts/WAFC-1/inputs/user_story_1_requirements.md#L1-L4", "docs/artifacts/WAFC-1/inputs/user_story_1_requirements.md#L140-L180"]
+    },
+    {
+      "finding": "The requirements document is marked as pending stakeholder approval, so the requirements are not yet agreed.",
+      "source_refs": ["docs/artifacts/WAFC-1/inputs/user_story_1_requirements.md#L288"]
+    },
+    {
+      "finding": "Conflict: NFR-2 says demo data is the fallback when the API fails, but FR-6 says the forecast section must be hidden on failure.",
+      "source_refs": ["docs/artifacts/WAFC-1/inputs/user_story_1_requirements.md#L77", "docs/artifacts/WAFC-1/inputs/user_story_1_requirements.md#L110"]
+    },
+    {
+      "finding": "Conflict: the cache backend is Redis (Dependencies) but in-memory is accepted for the MVP (Assumptions).",
+      "source_refs": ["docs/artifacts/WAFC-1/inputs/user_story_1_requirements.md#L212", "docs/artifacts/WAFC-1/inputs/user_story_1_requirements.md#L240"]
+    },
+    {
+      "finding": "Conflict: the fetch timeout is 2 seconds in the risk mitigation but 5 seconds in the edge-case table; NFR-1 sets a 2-second p95 fetch target.",
+      "source_refs": ["docs/artifacts/WAFC-1/inputs/user_story_1_requirements.md#L192", "docs/artifacts/WAFC-1/inputs/user_story_1_requirements.md#L225", "docs/artifacts/WAFC-1/inputs/user_story_1_requirements.md#L104"]
+    },
+    {
+      "finding": "Demo mode is triggered when the API key is 'not configured or in development environment'; the trigger variable and environment name are not defined.",
+      "source_refs": ["docs/artifacts/WAFC-1/inputs/user_story_1_requirements.md#L49"]
+    },
+    {
+      "finding": "The cache is cleared whenever the user searches a different city, which conflicts with a per-city 3-hour cache and with the cache-expiry edge case.",
+      "source_refs": ["docs/artifacts/WAFC-1/inputs/user_story_1_requirements.md#L85-L88", "docs/artifacts/WAFC-1/inputs/user_story_1_requirements.md#L191"]
+    },
+    {
+      "finding": "Existing SUT state: the /api/forecast/<city> route and ForecastService already exist in the application repo, while the requirement's backend checklist still shows the endpoint as to-do.",
+      "source_refs": ["WeatherAppAIDemo/src/weather_app/app.py#L110-L131", "docs/artifacts/WAFC-1/inputs/user_story_1_requirements.md#L248"]
+    },
+    {
+      "finding": "Vague or unmeasurable targets with no number: API rate-limit throttling (NFR-5), concurrency target (NFR-6), temperature unit default (Assumption 5), and 'verified on actual devices' (AC 6).",
+      "source_refs": ["docs/artifacts/WAFC-1/inputs/user_story_1_requirements.md#L127-L134", "docs/artifacts/WAFC-1/inputs/user_story_1_requirements.md#L206", "docs/artifacts/WAFC-1/inputs/user_story_1_requirements.md#L179", "docs/artifacts/WAFC-1/inputs/user_story_1_requirements.md#L238"]
+    }
+  ],
+  "decisions_needed": [
+    "Confirm the Story classification and phase set before Phase 1 starts (template confirmation step not yet run).",
+    "On API failure: hide the forecast section (FR-6) or show demo data (NFR-2)?",
+    "Cache backend: in-memory for MVP, or Redis as Dependencies states?",
+    "Fetch timeout: 2 seconds (NFR-1, risks) or 5 seconds (edge cases)?",
+    "Demo mode trigger: which variable (WEATHER_API_KEY / OPENWEATHER_API_KEY, value DEMO_MODE) and which environment name?",
+    "Should a city search clear the whole cache, or only that city's entry?",
+    "Numeric targets for API rate limiting (NFR-5) and concurrent queries (NFR-6)?",
+    "Default temperature unit, and whether the device-based check (AC 6) is in scope for automation or manual sign-off only.",
+    "Has the requirements document been approved (currently pending stakeholder review)?"
+  ]
+}

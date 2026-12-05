@@ -1,0 +1,24 @@
+{
+  "requirements": [
+    {"requirement_id": "FR-1", "text": "System displays a 5-day forecast below the current weather card when a city is searched."},
+    {"requirement_id": "FR-2", "text": "System aggregates forecast intervals into daily high and low temperatures and the most severe condition."},
+    {"requirement_id": "FR-3", "text": "System provides mock forecast data in demo mode with the same structure as the API response."},
+    {"requirement_id": "FR-4", "text": "Forecast cards are displayed responsively with horizontal scrolling on mobile widths."},
+    {"requirement_id": "FR-5", "text": "System displays a loading indicator on forecast cards while the forecast request is in flight."},
+    {"requirement_id": "FR-6", "text": "When the forecast request fails, the system shows an error message and hides the forecast section."},
+    {"requirement_id": "FR-7", "text": "System caches forecast data per city for 3 hours and clears the cache when a different city is searched."},
+    {"requirement_id": "FR-8", "text": "System displays a last updated timestamp on the forecast section and refreshes it every minute."}
+  ],
+  "cases": [
+    {"case_id": "TC-01", "requirement_ids": ["FR-1"], "title": "FR-1 five-day forecast appears below current weather", "expected_result": "five forecast cards are shown"},
+    {"case_id": "TC-02", "requirement_ids": ["FR-2"], "title": "FR-2 daily high and low are computed across all intervals", "expected_result": "high equals the maximum interval temperature"},
+    {"case_id": "TC-03", "requirement_ids": ["FR-2"], "title": "FR-2 most severe condition wins for the day", "expected_result": "thunderstorm outranks rain"},
+    {"case_id": "TC-04", "requirement_ids": ["FR-7"], "title": "FR-7 repeat request within 3 hours is served from cache", "expected_result": "no second upstream call"},
+    {"case_id": "TC-05", "requirement_ids": [], "title": "Verify loading spinner shows while forecast request is pending", "expected_result": "spinner visible until the request completes"},
+    {"case_id": "TC-06", "requirement_ids": [], "title": "Verify the error message appears and the forecast section is hidden when upstream fails", "expected_result": "error message visible and forecast section hidden"},
+    {"case_id": "TC-07", "requirement_ids": [], "title": "Verify the last updated timestamp text changes each minute", "expected_result": "timestamp text advances without a new fetch"}
+  ],
+  "expected_covered_ids": ["FR-1", "FR-2", "FR-7"],
+  "expected_gap_ids": ["FR-3", "FR-4", "FR-5", "FR-6", "FR-8"],
+  "expected_orphan_ids": ["TC-05", "TC-06", "TC-07"]
+}

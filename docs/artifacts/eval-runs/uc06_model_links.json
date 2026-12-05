@@ -1,0 +1,5 @@
+[
+  {"case_id": "TC-05", "requirement_id": "FR-5", "confidence": 0.9, "reason": "Case checks a loading spinner while the forecast request is pending; FR-5 requires a loading indicator while the forecast request is in flight."},
+  {"case_id": "TC-06", "requirement_id": "FR-6", "confidence": 0.9, "reason": "Case checks the error message and hidden forecast section on upstream failure; FR-6 requires an error message and hidden forecast section when the forecast request fails."},
+  {"case_id": "TC-07", "requirement_id": "FR-8", "confidence": 0.9, "reason": "Case checks the last updated timestamp text advancing each minute; FR-8 requires a last updated timestamp refreshed every minute."}
+]

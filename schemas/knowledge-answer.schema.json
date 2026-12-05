@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "knowledge-answer.schema.json",
+  "title": "UC-03 grounded answer produced by the knowledge subagent",
+  "type": "object",
+  "required": ["question_id", "status", "answer", "citations"],
+  "additionalProperties": false,
+  "properties": {
+    "question_id": {"type": "string", "minLength": 1},
+    "status": {"type": "string", "enum": ["answered", "not_found"]},
+    "answer": {"type": "string"},
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["doc_id", "heading", "quote"],
+        "additionalProperties": false,
+        "properties": {
+          "doc_id": {"type": "string", "minLength": 1},
+          "heading": {"type": "string", "minLength": 1},
+          "quote": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

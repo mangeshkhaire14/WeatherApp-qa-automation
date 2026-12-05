@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requirement-review.schema.json",
+  "title": "UC-01 requirement testability and ambiguity review",
+  "type": "object",
+  "required": ["ticket", "source", "requirements", "summary"],
+  "additionalProperties": false,
+  "properties": {
+    "ticket": {"type": "string", "minLength": 1},
+    "source": {"type": "string", "enum": ["jira-mcp", "jira-rest", "manual-text"]},
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["requirement_id", "source_ref", "text", "rule_based", "model", "rejected_findings", "decisions_needed"],
+        "additionalProperties": false,
+        "properties": {
+          "requirement_id": {"type": "string", "minLength": 1},
+          "source_ref": {"type": "string", "pattern": "#L\\d+$"},
+          "text": {"type": "string", "minLength": 1},
+          "rule_based": {
+            "type": "object",
+            "required": ["vague_terms", "vague_word_count"],
+            "additionalProperties": false,
+            "properties": {
+              "vague_terms": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "vague_word_count": {"type": "integer", "minimum": 0}
+            }
+          },
+          "model": {
+            "type": "object",
+            "required": ["status", "testability_score", "ambiguous_phrases", "open_questions", "missing_acceptance_criteria", "suggested_rewrite", "rewrite_status"],
+            "additionalProperties": false,
+            "properties": {
+              "status": {"type": "string", "enum": ["scored", "not_run"]},
+              "testability_score": {"type": "integer", "minimum": 0, "maximum": 5},
+              "ambiguous_phrases": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["phrase", "quote"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "phrase": {"type": "string", "minLength": 1},
+                    "quote": {"type": "string", "minLength": 1}
+                  }
+                }
+              },
+              "open_questions": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "missing_acceptance_criteria": {"type": "boolean"},
+              "suggested_rewrite": {"type": "string"},
+              "rewrite_status": {"type": "string", "enum": ["none", "proposal"]}
+            }
+          },
+          "rejected_findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["reason"],
+              "additionalProperties": true,
+              "properties": {
+                "reason": {"type": "string", "minLength": 1}
+              }
+            }
+          },
+          "decisions_needed": {"type": "boolean"}
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["requirement_count", "decisions_needed_count", "rejected_finding_count", "model_scored_count"],
+      "additionalProperties": false,
+      "properties": {
+        "requirement_count": {"type": "integer", "minimum": 0},
+        "decisions_needed_count": {"type": "integer", "minimum": 0},
+        "rejected_finding_count": {"type": "integer", "minimum": 0},
+        "model_scored_count": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "cases": 3,
+  "component_recall": 1.0,
+  "test_recall": 1.0,
+  "unmapped_recall": 1.0,
+  "labelling_rate": 1.0,
+  "results": [
+    {
+      "case_id": "UC04-01",
+      "changed_file_count": 35,
+      "components_found": [
+        "current_weather_routes",
+        "web_ui"
+      ],
+      "missing_components": [],
+      "missing_tests": [],
+      "missing_unmapped": [],
+      "facts_and_inferences_labelled": true
+    },
+    {
+      "case_id": "UC04-02",
+      "changed_file_count": 52,
+      "components_found": [
+        "config_and_logging",
+        "current_weather_routes",
+        "demo_data",
+        "forecast_cache",
+        "forecast_service",
+        "input_validation",
+        "upstream_resilience"
+      ],
+      "missing_components": [],
+      "missing_tests": [],
+      "missing_unmapped": [],
+      "facts_and_inferences_labelled": true
+    },
+    {
+      "case_id": "UC04-03",
+      "changed_file_count": 45,
+      "components_found": [],
+      "missing_components": [],
+      "missing_tests": [],
+      "missing_unmapped": [],
+      "facts_and_inferences_labelled": true
+    }
+  ]
+}

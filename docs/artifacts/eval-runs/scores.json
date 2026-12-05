@@ -1,0 +1,48 @@
+{
+  "uc01_requirement_review": {
+    "cases": 10,
+    "model_vague_term_f1": 0.88,
+    "rule_based_vague_term_f1": 0.88,
+    "rule_based_vague_word_count": 8,
+    "decisions_needed_accuracy": 0.8,
+    "decision_mismatches": [
+      "UC01-02",
+      "UC01-09"
+    ]
+  },
+  "uc02_classification": {
+    "cases": 20,
+    "classification_accuracy": 1.0,
+    "risk_accuracy": 0.65,
+    "tricky_case_accuracy": 1.0,
+    "confidence_threshold": 0.6,
+    "low_confidence_cases": 0,
+    "low_confidence_routed": 0,
+    "low_confidence_routing_rate": 1.0,
+    "missing_predictions": []
+  },
+  "uc06_rtm_model_links": {
+    "expected_findings": 8,
+    "found_findings": 8,
+    "gaps_found": [
+      "FR-3",
+      "FR-4",
+      "FR-5",
+      "FR-6",
+      "FR-8"
+    ],
+    "orphans_found": [
+      "TC-05",
+      "TC-06",
+      "TC-07"
+    ],
+    "false_coverage_ids": [],
+    "inferred_only_ids": [
+      "FR-5",
+      "FR-6",
+      "FR-8"
+    ],
+    "rejected_model_links": [],
+    "all_planted_found": true
+  }
+}

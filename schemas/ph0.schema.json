@@ -1,14 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "ph0.schema.json",
-  "title": "Ph0 classification artifact",
+  "title": "Ph0 classification artifact (EPAM STLC template shape + source-referenced findings)",
   "type": "object",
-  "required": ["ticket_id", "classification", "confidence", "findings", "decisions_needed"],
+  "required": ["ticket", "ticket_type", "confidence", "rationale", "phase_set", "epic_children", "source", "summary", "description", "findings", "decisions_needed"],
   "additionalProperties": false,
   "properties": {
-    "ticket_id": {"type": "string", "minLength": 1},
-    "classification": {"type": "string", "enum": ["feature", "bug", "enhancement", "technical_debt", "unknown"]},
-    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "ticket": {"type": "string", "minLength": 1},
+    "ticket_type": {"type": "string", "enum": ["Story", "Epic", "Bug", "Hotfix"]},
+    "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+    "rationale": {"type": "string", "minLength": 1},
+    "phase_set": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "epic_children": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "source": {"type": "string", "enum": ["jira-mcp", "jira-rest", "manual-text"]},
+    "summary": {"type": "string", "minLength": 1},
+    "description": {"type": "string"},
     "findings": {
       "type": "array",
       "items": {

@@ -1,0 +1,138 @@
+{
+  "ticket": "EPMCDMETST-60427",
+  "ticket_type": "Story",
+  "phase_set": [
+    "classification",
+    "test-plan",
+    "test-cases",
+    "test-case-review",
+    "automation-generate",
+    "automation-review",
+    "fix-comments",
+    "execute",
+    "self-heal",
+    "ptr"
+  ],
+  "current_phase": "test-cases",
+  "phases": {
+    "classification": {
+      "status": "completed",
+      "artifact": "ph0_classification.json"
+    },
+    "test-plan": {
+      "status": "completed",
+      "artifact": "ph1_test_plan.md"
+    },
+    "test-cases": {
+      "status": "pending",
+      "artifact": null
+    },
+    "test-case-review": {
+      "status": "pending",
+      "artifact": null
+    },
+    "automation-generate": {
+      "status": "pending",
+      "artifact": null
+    },
+    "automation-review": {
+      "status": "pending",
+      "artifact": null
+    },
+    "fix-comments": {
+      "status": "pending",
+      "artifact": null
+    },
+    "execute": {
+      "status": "pending",
+      "artifact": null
+    },
+    "self-heal": {
+      "status": "pending",
+      "artifact": null
+    },
+    "ptr": {
+      "status": "pending",
+      "artifact": null
+    }
+  },
+  "user_corrections": [
+    {
+      "phase": "test-plan",
+      "text": "Scope: test the existing feature. Endpoint under test is GET /api/forecast/<city>. Story AC1 (POST /forecast or /weather) is superseded by the existing endpoint.",
+      "recorded_at": "2026-12-05T16:19:16Z"
+    },
+    {
+      "phase": "test-plan",
+      "text": "Cache: as per the app. Forecast cache TTL is the app default (FORECAST_CACHE_TTL, 10800 s = 3 h). Story AC6 5-minute TTL is superseded.",
+      "recorded_at": "2026-12-05T16:19:16Z"
+    },
+    {
+      "phase": "test-plan",
+      "text": "Units preference: user unsure. Keep as decision needed. Do not test Fahrenheit or imperial until decided.",
+      "recorded_at": "2026-12-05T16:19:16Z"
+    },
+    {
+      "phase": "test-plan",
+      "text": "Error text: as per relevance. Use the text the app shows (Forecast service temporarily unavailable.) in place of the story text. Story Scenario 4 wording superseded.",
+      "recorded_at": "2026-12-05T16:19:16Z"
+    },
+    {
+      "phase": "test-plan",
+      "text": "Latency: yes, test it. Target is the 2-second target from AC10, measured in demo mode (see live-mode answer).",
+      "recorded_at": "2026-12-05T16:19:16Z"
+    },
+    {
+      "phase": "test-plan",
+      "text": "Live mode: not used. Demo mode only, with mock data. No live OpenWeatherMap calls.",
+      "recorded_at": "2026-12-05T16:19:16Z"
+    },
+    {
+      "phase": "test-plan",
+      "text": "Browser: Chrome.",
+      "recorded_at": "2026-12-05T16:19:17Z"
+    },
+    {
+      "phase": "test-plan",
+      "text": "Icons: the icon must match the condition text (AC9 check).",
+      "recorded_at": "2026-12-05T16:19:17Z"
+    },
+    {
+      "phase": "test-plan",
+      "text": "Units preference: leave for now. Do not add any tests for units (no Fahrenheit or imperial).",
+      "recorded_at": "2026-12-05T16:39:00Z"
+    },
+    {
+      "phase": "test-plan",
+      "text": "Latency scope: demo mode only (2-second target in demo mode).",
+      "recorded_at": "2026-12-05T16:39:00Z"
+    },
+    {
+      "phase": "test-plan",
+      "text": "Exit criteria: all tests pass.",
+      "recorded_at": "2026-12-05T16:39:00Z"
+    },
+    {
+      "phase": "test-plan",
+      "text": "Regression scope: none. Story is isolated.",
+      "recorded_at": "2026-12-05T16:39:00Z"
+    },
+    {
+      "phase": "test-plan",
+      "text": "Test types: API and UI.",
+      "recorded_at": "2026-12-05T16:39:01Z"
+    },
+    {
+      "phase": "test-plan",
+      "text": "Risk: agreed. Caching and the error path are the highest risk areas.",
+      "recorded_at": "2026-12-05T16:39:01Z"
+    },
+    {
+      "phase": "test-plan",
+      "text": "Option B: keep demo mode only. Do not mock the upstream call. Caching (Scenario 5, AC6) and the error path (Scenario 4, AC7) are reported as NOT TESTED in demo mode, because demo mode never reaches them. They are not counted as passing. Exit criterion 'all tests pass' applies to the tests that run.",
+      "recorded_at": "2026-12-05T16:48:10Z"
+    }
+  ],
+  "telemetry": "not captured: manual or subagent run, no orchestrator telemetry",
+  "updated_at": "2026-12-05T16:57:16Z"
+}

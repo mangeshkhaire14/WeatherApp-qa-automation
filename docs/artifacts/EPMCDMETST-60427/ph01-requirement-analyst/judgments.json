@@ -1,0 +1,156 @@
+{
+  "AC1": {
+    "testability_score": 3,
+    "ambiguous_phrases": [{"phrase": "or integrated into", "quote": "POST /forecast or integrated into /weather response"}],
+    "open_questions": ["Is the forecast delivered by a new POST /forecast endpoint, or inside the existing /weather response? Confirm one design."],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "AC2": {
+    "testability_score": 4,
+    "ambiguous_phrases": [],
+    "open_questions": ["How are the daily min and max temperatures derived from the forecast intervals returned by the API?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "AC3": {
+    "testability_score": 3,
+    "ambiguous_phrases": [{"phrase": "distinct", "quote": "5 distinct day cards"}],
+    "open_questions": ["What makes a day card distinct, for example one card per calendar date?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "AC4": {
+    "testability_score": 3,
+    "ambiguous_phrases": [{"phrase": "respects units preference", "quote": "respects units preference"}],
+    "open_questions": ["What is the expected display and API units parameter for metric and for imperial?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "AC5": {
+    "testability_score": 4,
+    "ambiguous_phrases": [],
+    "open_questions": [],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "AC6": {
+    "testability_score": 5,
+    "ambiguous_phrases": [],
+    "open_questions": [],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "AC7": {
+    "testability_score": 3,
+    "ambiguous_phrases": [{"phrase": "user-friendly message", "quote": "displays user-friendly message"}],
+    "open_questions": ["Is the required message the text 'Forecast currently unavailable' given in SC4-1?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": "Error handling displays the message \"Forecast currently unavailable\" on API failure without breaking current weather display"
+  },
+  "AC8": {
+    "testability_score": 3,
+    "ambiguous_phrases": [{"phrase": "Backend tests cover", "quote": "Backend tests cover"}],
+    "open_questions": ["What coverage level or minimum set of test cases is required for forecast parsing, error scenarios and cache behavior?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "AC9": {
+    "testability_score": 2,
+    "ambiguous_phrases": [{"phrase": "displayed correctly", "quote": "Forecast icons are displayed correctly for each day"}],
+    "open_questions": ["What counts as a correct icon for each day, for example the icon URL from AC2 resolving and matching the day's condition?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": "Each of the 5 forecast days shows the weather icon from its icon URL"
+  },
+  "AC10": {
+    "testability_score": 4,
+    "ambiguous_phrases": [],
+    "open_questions": ["Does 'loads' end when the API response is received or when the forecast section is rendered?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "SC1-1": {
+    "testability_score": 4,
+    "ambiguous_phrases": [],
+    "open_questions": [],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "SC1-2": {
+    "testability_score": 4,
+    "ambiguous_phrases": [],
+    "open_questions": [],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "SC1-3": {
+    "testability_score": 4,
+    "ambiguous_phrases": [],
+    "open_questions": ["Which unit is min/max temperature shown in when no units preference is set?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "SC2-1": {
+    "testability_score": 3,
+    "ambiguous_phrases": [{"phrase": "demo forecast data", "quote": "demo forecast data"}],
+    "open_questions": ["What dates, temperatures and conditions make up the demo forecast for Mumbai, London and New York?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "SC2-2": {
+    "testability_score": 3,
+    "ambiguous_phrases": [{"phrase": "generic demo forecast", "quote": "generic demo forecast"}],
+    "open_questions": ["What does the generic demo forecast contain, and is it the same for every other city?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "SC3-1": {
+    "testability_score": 4,
+    "ambiguous_phrases": [],
+    "open_questions": ["Are min/max temperatures rounded to whole degrees, and if so how?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "SC3-2": {
+    "testability_score": 4,
+    "ambiguous_phrases": [],
+    "open_questions": ["What is the exact parameter name and value sent to the forecast API for imperial units?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "SC4-1": {
+    "testability_score": 5,
+    "ambiguous_phrases": [],
+    "open_questions": [],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "SC4-2": {
+    "testability_score": 3,
+    "ambiguous_phrases": [{"phrase": "visible and functional", "quote": "visible and functional"}],
+    "open_questions": ["Which current weather actions must still work after a forecast failure, for example a new city search?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "SC5-1": {
+    "testability_score": 4,
+    "ambiguous_phrases": [],
+    "open_questions": ["How is a cache hit observed by the tester, for example through the API call count?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "SC5-2": {
+    "testability_score": 4,
+    "ambiguous_phrases": [{"phrase": "the API", "quote": "the API should not be called again"}],
+    "open_questions": ["Does 'the API' mean the OpenWeatherMap forecast API or the app's own forecast endpoint?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  },
+  "SC6-1": {
+    "testability_score": 4,
+    "ambiguous_phrases": [{"phrase": "update", "quote": "the forecast section should update to show"}],
+    "open_questions": ["Is the Berlin forecast removed while Rome loads, and what is shown if the Rome request fails?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": ""
+  }
+}

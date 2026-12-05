@@ -1,0 +1,8 @@
+FR-1: The system shall display a 5-day weather forecast below the current weather card when a city is searched or selected.
+FR-2: The system shall aggregate OpenWeatherMap 5-day/3-hour forecast API data into daily summaries.
+FR-3: The system shall provide mock forecast data for testing and demo purposes.
+FR-4: The system shall display forecast cards responsively across all device sizes.
+FR-5: The system shall display a loading indicator while fetching forecast data.
+FR-6: The system shall handle API failures gracefully.
+FR-7: The system shall cache forecast data to reduce API calls.
+FR-8: The system shall display when forecast data was last fetched.

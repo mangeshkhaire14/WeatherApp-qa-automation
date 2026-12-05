@@ -1,0 +1,35 @@
+{
+  "ticket": "EPMCDMETST-60427",
+  "passed": true,
+  "results": {
+    "ph0_classification.json": {
+      "present": true,
+      "valid": true,
+      "errors": []
+    },
+    "requirement-review.json": {
+      "present": true,
+      "valid": true,
+      "errors": []
+    },
+    "classification.json": {
+      "present": true,
+      "valid": true,
+      "errors": []
+    },
+    "ph1_test_plan.md": {
+      "present": true,
+      "valid": true,
+      "errors": [],
+      "checks": {
+        "complete": true,
+        "missing_sections": [],
+        "empty_sections": [],
+        "items_without_story_id": [],
+        "unsourced_numbers": [],
+        "unsourced_dates": [],
+        "decisions_open_count": 33
+      }
+    }
+  }
+}

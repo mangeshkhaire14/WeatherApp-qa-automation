@@ -42,11 +42,13 @@ def test_requirement_and_test_plan_quality_findings_are_deterministic():
         "decisions_needed": True,
     }
     markdown = (
-        "## Scope\n## Test Strategy\n## Test Environment\n"
-        "## Entry Criteria\n## Exit Criteria\n## Risks and Mitigations\n"
+        "## Meta\n## Scope\n## Test Scenarios\n## Environments\n## Test Data\n"
+        "## Test Types In Scope\n## Risk Areas\n## Regression Scope\n## NFRs\n"
+        "## Exit Criteria\n## Open Questions\n"
     )
     assert missing_test_plan_sections(markdown) == []
     assert "scope" in missing_test_plan_sections("## Summary")
+    assert "nfrs" in missing_test_plan_sections("## Scope\n## Test Scenarios")
 
 
 def test_rtm_inferred_candidates_never_count_as_covered():

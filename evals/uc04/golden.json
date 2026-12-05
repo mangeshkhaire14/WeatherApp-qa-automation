@@ -1,0 +1,29 @@
+[
+  {
+    "case_id": "UC04-01",
+    "label": "feature MR: forecast UI and route change (SUT b44e7e4)",
+    "base": "b44e7e4~1",
+    "head": "b44e7e4",
+    "expected_components": ["current_weather_routes", "web_ui"],
+    "expected_tests_include": ["tests/test_weather_app.py", "tests/test_e2e.py"],
+    "expected_unmapped": []
+  },
+  {
+    "case_id": "UC04-02",
+    "label": "large services MR: Phase 0-1 services and config (SUT e5a1797)",
+    "base": "e5a1797~1",
+    "head": "e5a1797",
+    "expected_components": ["current_weather_routes", "forecast_service", "forecast_cache", "upstream_resilience", "demo_data", "input_validation", "config_and_logging"],
+    "expected_tests_include": ["tests/test_unit_integration.py", "tests/test_comprehensive.py"],
+    "expected_unmapped": ["src/weather_app/services/__init__.py", "src/weather_app/validators/__init__.py"]
+  },
+  {
+    "case_id": "UC04-03",
+    "label": "docs-only MR: agent instruction files (SUT 5baab62)",
+    "base": "5baab62~1",
+    "head": "5baab62",
+    "expected_components": [],
+    "expected_tests_include": [],
+    "expected_unmapped": ["src/weather_app/CLAUDE.md", "src/weather_app/static/CLAUDE.md", "src/weather_app/templates/CLAUDE.md", "tests/CLAUDE.md"]
+  }
+]

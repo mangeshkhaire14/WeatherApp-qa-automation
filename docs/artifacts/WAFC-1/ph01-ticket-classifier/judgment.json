@@ -1,0 +1,35 @@
+{
+  "change_type": "feature",
+  "impact": "medium",
+  "likelihood": "medium",
+  "confidence": 0.8,
+  "affected_modules": [
+    "forecast API endpoint /api/forecast/<city>",
+    "OpenWeatherMap forecast aggregation (daily high/low and condition)",
+    "forecast UI cards, loading and error states",
+    "forecast data cache (3 hours per city)",
+    "DEMO_DATA forecast mock data"
+  ],
+  "evidence": [
+    {
+      "claim": "Adds a new user-visible 5-day forecast section, which makes this a new feature",
+      "quote": "The system shall display a 5-day weather forecast below the current weather card when a city is searched or selected."
+    },
+    {
+      "claim": "Aggregation of 3-hour API data into daily high/low and most severe condition is non-trivial logic, so a wrong result would show wrong weather to users (medium impact, not a payment or auth failure)",
+      "quote": "Most severe/impactful condition (prioritize: thunderstorm > rain > snow > cloud > clear)"
+    },
+    {
+      "claim": "Multiple new layers (aggregation, cache, responsive UI, error handling) raise the chance of a defect (medium likelihood)",
+      "quote": "Cache Duration: 3 hours per city"
+    },
+    {
+      "claim": "Error handling requirement adds a failure path that must hide the forecast without breaking current weather",
+      "quote": "The system shall handle API failures gracefully."
+    },
+    {
+      "claim": "NFR-5 mentions API credentials; the story asks only for storage in environment variables and does not change authentication logic",
+      "quote": "API credentials securely stored in environment variables"
+    }
+  ]
+}

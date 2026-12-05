@@ -1,0 +1,63 @@
+{
+  "ticket": "WAFC-1",
+  "ticket_type": "Story",
+  "phase_set": [
+    "classification",
+    "test-plan",
+    "test-cases",
+    "test-case-review",
+    "automation-generate",
+    "automation-review",
+    "fix-comments",
+    "execute",
+    "self-heal",
+    "ptr"
+  ],
+  "current_phase": "test-plan",
+  "phases": {
+    "classification": {
+      "status": "completed",
+      "artifact": "ph0_classification.json"
+    },
+    "test-plan": {
+      "status": "awaiting_confirmation",
+      "artifact": "ph1_test_plan.md",
+      "note": "Drafted from requirements; interview answers pending user confirmation"
+    },
+    "test-cases": {
+      "status": "pending",
+      "artifact": null
+    },
+    "test-case-review": {
+      "status": "pending",
+      "artifact": null
+    },
+    "automation-generate": {
+      "status": "pending",
+      "artifact": null
+    },
+    "automation-review": {
+      "status": "pending",
+      "artifact": null
+    },
+    "fix-comments": {
+      "status": "pending",
+      "artifact": null
+    },
+    "execute": {
+      "status": "pending",
+      "artifact": null
+    },
+    "self-heal": {
+      "status": "pending",
+      "artifact": null
+    },
+    "ptr": {
+      "status": "pending",
+      "artifact": null
+    }
+  },
+  "user_corrections": [],
+  "telemetry": "not captured: run was a manual single-agent draft, not the template orchestrator",
+  "updated_at": "2026-12-04T17:15:27Z"
+}

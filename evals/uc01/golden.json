@@ -28,5 +28,35 @@
     "story": "Show relevant forecast information in a reasonable time.",
     "expected_vague_terms": ["relevant", "reasonable time"],
     "decisions_needed": true
+  },
+  {
+    "case_id": "UC01-06",
+    "story": "The forecast should be displayed appropriately on common devices.",
+    "expected_vague_terms": ["appropriately", "common devices"],
+    "decisions_needed": true
+  },
+  {
+    "case_id": "UC01-07",
+    "story": "Return HTTP 404 when the city is not found by the forecast service.",
+    "expected_vague_terms": [],
+    "decisions_needed": false
+  },
+  {
+    "case_id": "UC01-08",
+    "story": "The forecast response contains exactly five daily entries.",
+    "expected_vague_terms": [],
+    "decisions_needed": false
+  },
+  {
+    "case_id": "UC01-09",
+    "story": "Each daily entry shows a high and a low temperature in degrees Celsius.",
+    "expected_vague_terms": [],
+    "decisions_needed": false
+  },
+  {
+    "case_id": "UC01-10",
+    "story": "Requests with latitude outside -90 to 90 return HTTP 400 before any upstream call.",
+    "expected_vague_terms": [],
+    "decisions_needed": false
   }
 ]

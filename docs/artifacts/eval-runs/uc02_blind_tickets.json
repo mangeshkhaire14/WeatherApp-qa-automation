@@ -1,0 +1,82 @@
+[
+  {
+    "case_id": "UC02-01",
+    "ticket_text": "Add 5-day forecast cards below the current weather card for a searched city."
+  },
+  {
+    "case_id": "UC02-02",
+    "ticket_text": "Add a favourites list of cities stored in the browser's local storage."
+  },
+  {
+    "case_id": "UC02-03",
+    "ticket_text": "Add a unit toggle that switches the display between Celsius and Fahrenheit."
+  },
+  {
+    "case_id": "UC02-04",
+    "ticket_text": "Add a humidity field to the current weather card."
+  },
+  {
+    "case_id": "UC02-05",
+    "ticket_text": "Fix the forecast card that shows the wrong day name after midnight."
+  },
+  {
+    "case_id": "UC02-06",
+    "ticket_text": "Fix a typo in the error message text on the search page."
+  },
+  {
+    "case_id": "UC02-07",
+    "ticket_text": "Fix a race condition where a slow earlier search overwrites a newer city result."
+  },
+  {
+    "case_id": "UC02-08",
+    "ticket_text": "Small fix: correct the rounding of the card's wind speed to one decimal place."
+  },
+  {
+    "case_id": "UC02-09",
+    "ticket_text": "Change the default demo-mode temperature unit to Fahrenheit in the config file."
+  },
+  {
+    "case_id": "UC02-10",
+    "ticket_text": "Update the forecast cache time-to-live from 3 hours to 2 hours in the config."
+  },
+  {
+    "case_id": "UC02-11",
+    "ticket_text": "Replace the OPENWEATHER_API_KEY value stored in the production secret store."
+  },
+  {
+    "case_id": "UC02-12",
+    "ticket_text": "Change the log level from INFO to WARNING in the logging config."
+  },
+  {
+    "case_id": "UC02-13",
+    "ticket_text": "Refactor the forecast aggregation helper into its own module without any behaviour change."
+  },
+  {
+    "case_id": "UC02-14",
+    "ticket_text": "Rename internal variables in the card renderer for readability."
+  },
+  {
+    "case_id": "UC02-15",
+    "ticket_text": "Move the cache manager into a package folder; no API changes."
+  },
+  {
+    "case_id": "UC02-16",
+    "ticket_text": "Restructure the payment status checker helpers without changing behaviour."
+  },
+  {
+    "case_id": "UC02-17",
+    "ticket_text": "Integrate the OpenWeatherMap forecast endpoint as the data source for the card view."
+  },
+  {
+    "case_id": "UC02-18",
+    "ticket_text": "Add a webhook that posts forecast alerts to an external chat service."
+  },
+  {
+    "case_id": "UC02-19",
+    "ticket_text": "Connect the app to a Redis cache instead of the in-memory cache."
+  },
+  {
+    "case_id": "UC02-20",
+    "ticket_text": "Call an external geocoding service to resolve city names to coordinates."
+  }
+]

@@ -1,7 +1,22 @@
 [
-  {"case_id": "UC02-01", "summary": "Add a five-day weather forecast for each searched city.", "expected_classification": "feature"},
-  {"case_id": "UC02-02", "summary": "Forecast endpoint returns HTTP 500 for an unknown city instead of a client error.", "expected_classification": "bug"},
-  {"case_id": "UC02-03", "summary": "Improve the forecast card layout on small screens.", "expected_classification": "enhancement"},
-  {"case_id": "UC02-04", "summary": "Replace duplicated cache key construction with the shared cache manager.", "expected_classification": "technical_debt"},
-  {"case_id": "UC02-05", "summary": "Change the forecast behavior.", "expected_classification": "unknown"}
+  {"case_id": "UC02-01", "ticket_text": "Add 5-day forecast cards below the current weather card for a searched city.", "expected_classification": "feature", "expected_risk": "medium", "tricky": false},
+  {"case_id": "UC02-02", "ticket_text": "Add a favourites list of cities stored in the browser's local storage.", "expected_classification": "feature", "expected_risk": "low", "tricky": false},
+  {"case_id": "UC02-03", "ticket_text": "Add a unit toggle that switches the display between Celsius and Fahrenheit.", "expected_classification": "feature", "expected_risk": "low", "tricky": false},
+  {"case_id": "UC02-04", "ticket_text": "Add a humidity field to the current weather card.", "expected_classification": "feature", "expected_risk": "low", "tricky": false},
+  {"case_id": "UC02-05", "ticket_text": "Fix the forecast card that shows the wrong day name after midnight.", "expected_classification": "defect_fix", "expected_risk": "medium", "tricky": false},
+  {"case_id": "UC02-06", "ticket_text": "Fix a typo in the error message text on the search page.", "expected_classification": "defect_fix", "expected_risk": "low", "tricky": false},
+  {"case_id": "UC02-07", "ticket_text": "Fix a race condition where a slow earlier search overwrites a newer city result.", "expected_classification": "defect_fix", "expected_risk": "high", "tricky": false},
+  {"case_id": "UC02-08", "ticket_text": "Small fix: correct the rounding of the card's wind speed to one decimal place.", "expected_classification": "defect_fix", "expected_risk": "low", "tricky": true},
+  {"case_id": "UC02-09", "ticket_text": "Change the default demo-mode temperature unit to Fahrenheit in the config file.", "expected_classification": "config_change", "expected_risk": "medium", "tricky": false},
+  {"case_id": "UC02-10", "ticket_text": "Update the forecast cache time-to-live from 3 hours to 2 hours in the config.", "expected_classification": "config_change", "expected_risk": "medium", "tricky": false},
+  {"case_id": "UC02-11", "ticket_text": "Replace the OPENWEATHER_API_KEY value stored in the production secret store.", "expected_classification": "config_change", "expected_risk": "high", "tricky": true},
+  {"case_id": "UC02-12", "ticket_text": "Change the log level from INFO to WARNING in the logging config.", "expected_classification": "config_change", "expected_risk": "low", "tricky": false},
+  {"case_id": "UC02-13", "ticket_text": "Refactor the forecast aggregation helper into its own module without any behaviour change.", "expected_classification": "refactor", "expected_risk": "medium", "tricky": false},
+  {"case_id": "UC02-14", "ticket_text": "Rename internal variables in the card renderer for readability.", "expected_classification": "refactor", "expected_risk": "low", "tricky": false},
+  {"case_id": "UC02-15", "ticket_text": "Move the cache manager into a package folder; no API changes.", "expected_classification": "refactor", "expected_risk": "low", "tricky": false},
+  {"case_id": "UC02-16", "ticket_text": "Restructure the payment status checker helpers without changing behaviour.", "expected_classification": "refactor", "expected_risk": "high", "tricky": true},
+  {"case_id": "UC02-17", "ticket_text": "Integrate the OpenWeatherMap forecast endpoint as the data source for the card view.", "expected_classification": "integration", "expected_risk": "high", "tricky": false},
+  {"case_id": "UC02-18", "ticket_text": "Add a webhook that posts forecast alerts to an external chat service.", "expected_classification": "integration", "expected_risk": "high", "tricky": false},
+  {"case_id": "UC02-19", "ticket_text": "Connect the app to a Redis cache instead of the in-memory cache.", "expected_classification": "integration", "expected_risk": "high", "tricky": false},
+  {"case_id": "UC02-20", "ticket_text": "Call an external geocoding service to resolve city names to coordinates.", "expected_classification": "integration", "expected_risk": "high", "tricky": false}
 ]

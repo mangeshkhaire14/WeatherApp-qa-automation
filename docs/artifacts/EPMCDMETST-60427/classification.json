@@ -1,0 +1,46 @@
+{
+  "ticket": "EPMCDMETST-60427",
+  "change_type": "feature",
+  "impact": "medium",
+  "likelihood": "medium",
+  "risk_level": "medium",
+  "sensitive_area": false,
+  "affected_modules": [
+    "src/weather_app/app.py",
+    "src/weather_app/templates/index.html",
+    "src/weather_app/static/script.js",
+    "src/weather_app/static/styles.css"
+  ],
+  "recommended_test_types": [
+    "functional",
+    "api_contract",
+    "ui_e2e",
+    "negative_paths"
+  ],
+  "confidence": 0.8,
+  "route_to_human": false,
+  "route_reasons": [],
+  "evidence": [
+    {
+      "claim": "The ticket asks for a new 5-day forecast capability, so the change type is a feature",
+      "quote": "I want to see a 5-day weather forecast so that I can plan activities and travel ahead of time."
+    },
+    {
+      "claim": "The feature needs integration with an external forecast API and must support live and demo modes",
+      "quote": "This feature requires integration with OpenWeatherMap's forecast API endpoint and should support both live and demo modes."
+    },
+    {
+      "claim": "Impact is medium: a wrong forecast misleads users planning ahead, but the forecast should be cached similarly to current weather and respect units, so the failure stays bounded to the forecast view",
+      "quote": "The forecast should respect the user's units preference and be cached similarly to current weather data."
+    },
+    {
+      "claim": "Likelihood is medium: the endpoint shape is still open and the change spans endpoint, UI, caching and units handling",
+      "quote": "New endpoint created: POST /forecast or integrated into /weather response"
+    },
+    {
+      "claim": "Current weather must keep working when the forecast fails, which bounds the impact of a forecast defect",
+      "quote": "current weather should still be visible and functional"
+    }
+  ],
+  "rejected_evidence": []
+}

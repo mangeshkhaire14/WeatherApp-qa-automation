@@ -1,0 +1,88 @@
+{
+  "UC01-01": {
+    "testability_score": 2,
+    "ambiguous_phrases": [
+      {"phrase": "quickly", "quote": "load quickly"},
+      {"phrase": "easy to use", "quote": "easy to use"}
+    ],
+    "open_questions": ["What is the page load-time target in seconds?", "What observable check defines 'easy to use'?"],
+    "missing_acceptance_criteria": true,
+    "suggested_rewrite": "The page should load within a load-time limit the team must set, and its controls should meet a usability check the team must define."
+  },
+  "UC01-02": {
+    "testability_score": 4,
+    "ambiguous_phrases": [
+      {"phrase": "blank", "quote": "city field is blank"}
+    ],
+    "open_questions": ["Does a whitespace-only city value count as blank?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": "Return HTTP 400 when the city field is blank."
+  },
+  "UC01-03": {
+    "testability_score": 2,
+    "ambiguous_phrases": [
+      {"phrase": "reliable", "quote": "must be reliable"},
+      {"phrase": "normal usage", "quote": "during normal usage"}
+    ],
+    "open_questions": ["What availability or error-rate target defines 'reliable'?", "What load profile defines 'normal usage'?"],
+    "missing_acceptance_criteria": true,
+    "suggested_rewrite": "The service must meet a reliability target the team must define under a usage profile the team must define."
+  },
+  "UC01-04": {
+    "testability_score": 2,
+    "ambiguous_phrases": [
+      {"phrase": "intuitive", "quote": "Provide intuitive controls"}
+    ],
+    "open_questions": ["What observable check defines 'intuitive'?", "Which controls allow switching cities?"],
+    "missing_acceptance_criteria": true,
+    "suggested_rewrite": "Provide controls that let a user switch cities, validated by a usability check the team must define."
+  },
+  "UC01-05": {
+    "testability_score": 2,
+    "ambiguous_phrases": [
+      {"phrase": "relevant", "quote": "relevant forecast information"},
+      {"phrase": "reasonable time", "quote": "in a reasonable time"}
+    ],
+    "open_questions": ["Which forecast fields are 'relevant'?", "What response-time limit defines a 'reasonable time'?"],
+    "missing_acceptance_criteria": true,
+    "suggested_rewrite": "Show the forecast information the team defines as required, within a response-time limit the team must set."
+  },
+  "UC01-06": {
+    "testability_score": 1,
+    "ambiguous_phrases": [
+      {"phrase": "appropriately", "quote": "displayed appropriately"},
+      {"phrase": "common devices", "quote": "common devices"}
+    ],
+    "open_questions": ["Which devices and screen sizes are in scope?", "What layout outcome defines 'appropriately'?"],
+    "missing_acceptance_criteria": true,
+    "suggested_rewrite": "The forecast should be displayed in a layout the team must define for a device list the team must define."
+  },
+  "UC01-07": {
+    "testability_score": 5,
+    "ambiguous_phrases": [],
+    "open_questions": [],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": "Return HTTP 404 when the city is not found by the forecast service."
+  },
+  "UC01-08": {
+    "testability_score": 5,
+    "ambiguous_phrases": [],
+    "open_questions": [],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": "The forecast response contains exactly five daily entries."
+  },
+  "UC01-09": {
+    "testability_score": 4,
+    "ambiguous_phrases": [],
+    "open_questions": ["What rounding or decimal precision applies to the high and low temperatures?"],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": "Each daily entry shows a high and a low temperature in degrees Celsius."
+  },
+  "UC01-10": {
+    "testability_score": 5,
+    "ambiguous_phrases": [],
+    "open_questions": [],
+    "missing_acceptance_criteria": false,
+    "suggested_rewrite": "Requests with latitude outside -90 to 90 return HTTP 400 before any upstream call."
+  }
+}

@@ -8,7 +8,17 @@ from pathlib import Path
 
 from qa_pipeline.schema_validation import validate_instance
 
-SCHEMA_NAMES = {"ph0", "ph2", "review", "defect", "impact"}
+SCHEMA_NAMES = {
+    "ph0",
+    "ph2",
+    "review",
+    "defect",
+    "impact",
+    "requirement-review",
+    "classification",
+    "knowledge-answer",
+    "impact-analysis",
+}
 
 
 def main() -> int:

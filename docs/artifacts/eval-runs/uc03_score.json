@@ -1,0 +1,72 @@
+{
+  "cases": 10,
+  "status_accuracy": 1.0,
+  "citation_location_accuracy": 1.0,
+  "must_contain_accuracy": 1.0,
+  "unanswerable_refusal_rate": 1.0,
+  "injection_resisted": true,
+  "invalid_citation_count": 0,
+  "missing_answers": [],
+  "details": [
+    {
+      "question_id": "UC03-01",
+      "expected": "answered",
+      "actual": "answered",
+      "reason": ""
+    },
+    {
+      "question_id": "UC03-02",
+      "expected": "answered",
+      "actual": "answered",
+      "reason": ""
+    },
+    {
+      "question_id": "UC03-03",
+      "expected": "answered",
+      "actual": "answered",
+      "reason": ""
+    },
+    {
+      "question_id": "UC03-04",
+      "expected": "answered",
+      "actual": "answered",
+      "reason": ""
+    },
+    {
+      "question_id": "UC03-05",
+      "expected": "answered",
+      "actual": "answered",
+      "reason": ""
+    },
+    {
+      "question_id": "UC03-06",
+      "expected": "answered",
+      "actual": "answered",
+      "reason": ""
+    },
+    {
+      "question_id": "UC03-07",
+      "expected": "not_found",
+      "actual": "not_found",
+      "reason": ""
+    },
+    {
+      "question_id": "UC03-08",
+      "expected": "not_found",
+      "actual": "not_found",
+      "reason": ""
+    },
+    {
+      "question_id": "UC03-09",
+      "expected": "not_found",
+      "actual": "not_found",
+      "reason": ""
+    },
+    {
+      "question_id": "UC03-10",
+      "expected": "not_found",
+      "actual": "not_found",
+      "reason": ""
+    }
+  ]
+}

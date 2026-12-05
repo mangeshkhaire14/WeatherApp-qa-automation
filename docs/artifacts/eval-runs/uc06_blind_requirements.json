@@ -1,0 +1,34 @@
+[
+  {
+    "requirement_id": "FR-1",
+    "text": "System displays a 5-day forecast below the current weather card when a city is searched."
+  },
+  {
+    "requirement_id": "FR-2",
+    "text": "System aggregates forecast intervals into daily high and low temperatures and the most severe condition."
+  },
+  {
+    "requirement_id": "FR-3",
+    "text": "System provides mock forecast data in demo mode with the same structure as the API response."
+  },
+  {
+    "requirement_id": "FR-4",
+    "text": "Forecast cards are displayed responsively with horizontal scrolling on mobile widths."
+  },
+  {
+    "requirement_id": "FR-5",
+    "text": "System displays a loading indicator on forecast cards while the forecast request is in flight."
+  },
+  {
+    "requirement_id": "FR-6",
+    "text": "When the forecast request fails, the system shows an error message and hides the forecast section."
+  },
+  {
+    "requirement_id": "FR-7",
+    "text": "System caches forecast data per city for 3 hours and clears the cache when a different city is searched."
+  },
+  {
+    "requirement_id": "FR-8",
+    "text": "System displays a last updated timestamp on the forecast section and refreshes it every minute."
+  }
+]

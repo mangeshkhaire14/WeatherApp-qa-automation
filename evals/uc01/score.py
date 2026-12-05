@@ -97,3 +97,24 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def judgments_to_predictions(golden: list[dict[str, Any]], judgments: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """Run the deterministic review on each subagent judgment, so grounding and merging are the real pipeline."""
+    from qa_pipeline.requirement_review import build_review
+
+    predictions = []
+    for case in golden:
+        text = f"{case['case_id']}: {case['story']}"
+        review = build_review(case["case_id"], "manual-text", "blind-golden", text,
+                              {case["case_id"]: judgments.get(case["case_id"], {})} if judgments else None)
+        entry = review["requirements"][0]
+        predictions.append(
+            {
+                "case_id": case["case_id"],
+                "vague_terms": [p["phrase"] for p in entry["model"]["ambiguous_phrases"]] + entry["rule_based"]["vague_terms"],
+                "decisions_needed": entry["decisions_needed"],
+                "testability_score": entry["model"]["testability_score"],
+            }
+        )
+    return predictions

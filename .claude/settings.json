@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./.env.example.local)",
+      "Edit(../WeatherAppAIDemo/**)",
+      "Write(../WeatherAppAIDemo/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__claude_ai_EPAM_Jira__.*|Bash",
+        "hooks": [{ "type": "command", "command": "py -m hooks.approval_gate" }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [{ "type": "command", "command": "py -m hooks.trace" }]
+      }
+    ]
+  }
+}

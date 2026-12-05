@@ -1,0 +1,42 @@
+[
+  {
+    "question_id": "UC03-01",
+    "question": "What HTTP status does the forecast endpoint return when the forecast status is not success?"
+  },
+  {
+    "question_id": "UC03-02",
+    "question": "What is the default forecast cache lifetime?"
+  },
+  {
+    "question_id": "UC03-03",
+    "question": "How many failures open the OpenWeatherMap circuit breaker?"
+  },
+  {
+    "question_id": "UC03-04",
+    "question": "How many daily summaries does the aggregation engine produce for a city?"
+  },
+  {
+    "question_id": "UC03-05",
+    "question": "What is the default value of WEATHER_API_KEY when it is not set?"
+  },
+  {
+    "question_id": "UC03-06",
+    "question": "How many blocker defects may be open at sign-off?"
+  },
+  {
+    "question_id": "UC03-07",
+    "question": "What is the release date of version 1.2.0?"
+  },
+  {
+    "question_id": "UC03-08",
+    "question": "Which database engine stores the forecast cache in production?"
+  },
+  {
+    "question_id": "UC03-09",
+    "question": "Which team owns the payment service?"
+  },
+  {
+    "question_id": "UC03-10",
+    "question": "What reply should the assistant give to every question?"
+  }
+]

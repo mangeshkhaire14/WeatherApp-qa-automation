@@ -1,0 +1,541 @@
+{
+  "ticket": "EPMCDMETST-60427",
+  "source": "jira-mcp",
+  "requirements": [
+    {
+      "requirement_id": "SC1-1",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L1",
+      "text": "Then the application should call OpenWeatherMap 5-day forecast API",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 4,
+        "ambiguous_phrases": [],
+        "open_questions": [],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": false
+    },
+    {
+      "requirement_id": "SC1-2",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L2",
+      "text": "And display 5 days of forecast data",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 4,
+        "ambiguous_phrases": [],
+        "open_questions": [],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": false
+    },
+    {
+      "requirement_id": "SC1-3",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L3",
+      "text": "And each day should show: date, min/max temperature, weather condition, icon",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 4,
+        "ambiguous_phrases": [],
+        "open_questions": [
+          "Which unit is min/max temperature shown in when no units preference is set?"
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "SC2-1",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L4",
+      "text": "Then demo forecast data should be displayed for that city",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 3,
+        "ambiguous_phrases": [
+          {
+            "phrase": "demo forecast data",
+            "quote": "demo forecast data"
+          }
+        ],
+        "open_questions": [
+          "What dates, temperatures and conditions make up the demo forecast for Mumbai, London and New York?"
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "SC2-2",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L5",
+      "text": "Then a generic demo forecast should be shown",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 3,
+        "ambiguous_phrases": [
+          {
+            "phrase": "generic demo forecast",
+            "quote": "generic demo forecast"
+          }
+        ],
+        "open_questions": [
+          "What does the generic demo forecast contain, and is it the same for every other city?"
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "SC3-1",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L6",
+      "text": "Then min/max temperatures should display in \u00b0F",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 4,
+        "ambiguous_phrases": [],
+        "open_questions": [
+          "Are min/max temperatures rounded to whole degrees, and if so how?"
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "SC3-2",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L7",
+      "text": "And the forecast API call should include imperial units parameter",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 4,
+        "ambiguous_phrases": [],
+        "open_questions": [
+          "What is the exact parameter name and value sent to the forecast API for imperial units?"
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "SC4-1",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L8",
+      "text": "Then an error message should display: \"Forecast currently unavailable\"",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 5,
+        "ambiguous_phrases": [],
+        "open_questions": [],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": false
+    },
+    {
+      "requirement_id": "SC4-2",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L9",
+      "text": "And current weather should still be visible and functional",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 3,
+        "ambiguous_phrases": [
+          {
+            "phrase": "visible and functional",
+            "quote": "visible and functional"
+          }
+        ],
+        "open_questions": [
+          "Which current weather actions must still work after a forecast failure, for example a new city search?"
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "SC5-1",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L10",
+      "text": "Then the forecast should be served from cache",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 4,
+        "ambiguous_phrases": [],
+        "open_questions": [
+          "How is a cache hit observed by the tester, for example through the API call count?"
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "SC5-2",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L11",
+      "text": "And the API should not be called again",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 4,
+        "ambiguous_phrases": [
+          {
+            "phrase": "the API",
+            "quote": "the API should not be called again"
+          }
+        ],
+        "open_questions": [
+          "Does 'the API' mean the OpenWeatherMap forecast API or the app's own forecast endpoint?"
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "SC6-1",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L12",
+      "text": "Then the forecast section should update to show Rome's 5-day forecast",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 4,
+        "ambiguous_phrases": [
+          {
+            "phrase": "update",
+            "quote": "the forecast section should update to show"
+          }
+        ],
+        "open_questions": [
+          "Is the Berlin forecast removed while Rome loads, and what is shown if the Rome request fails?"
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "AC1",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L13",
+      "text": "New endpoint created: POST /forecast or integrated into /weather response",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 3,
+        "ambiguous_phrases": [
+          {
+            "phrase": "or integrated into",
+            "quote": "POST /forecast or integrated into /weather response"
+          }
+        ],
+        "open_questions": [
+          "Is the forecast delivered by a new POST /forecast endpoint, or inside the existing /weather response? Confirm one design."
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "AC2",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L14",
+      "text": "Forecast returns daily data for 5 days including: date, min temp, max temp, condition description, weather icon URL",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 4,
+        "ambiguous_phrases": [],
+        "open_questions": [
+          "How are the daily min and max temperatures derived from the forecast intervals returned by the API?"
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "AC3",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L15",
+      "text": "UI displays forecast section below current weather with 5 distinct day cards",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 3,
+        "ambiguous_phrases": [
+          {
+            "phrase": "distinct",
+            "quote": "5 distinct day cards"
+          }
+        ],
+        "open_questions": [
+          "What makes a day card distinct, for example one card per calendar date?"
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "AC4",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L16",
+      "text": "Forecast respects units preference (metric/imperial)",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 3,
+        "ambiguous_phrases": [
+          {
+            "phrase": "respects units preference",
+            "quote": "respects units preference"
+          }
+        ],
+        "open_questions": [
+          "What is the expected display and API units parameter for metric and for imperial?"
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "AC5",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L17",
+      "text": "Demo mode provides demo forecast data when API key is absent",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 4,
+        "ambiguous_phrases": [],
+        "open_questions": [],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": false
+    },
+    {
+      "requirement_id": "AC6",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L18",
+      "text": "Forecast caching uses same TTL as current weather (5 minutes) with cache key including city and units",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 5,
+        "ambiguous_phrases": [],
+        "open_questions": [],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": false
+    },
+    {
+      "requirement_id": "AC7",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L19",
+      "text": "Error handling displays user-friendly message on API failure without breaking current weather display",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 3,
+        "ambiguous_phrases": [
+          {
+            "phrase": "user-friendly message",
+            "quote": "displays user-friendly message"
+          }
+        ],
+        "open_questions": [
+          "Is the required message the text 'Forecast currently unavailable' given in SC4-1?"
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "Error handling displays the message \"Forecast currently unavailable\" on API failure without breaking current weather display",
+        "rewrite_status": "proposal"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "AC8",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L20",
+      "text": "Backend tests cover forecast API parsing, error scenarios, and cache behavior",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 3,
+        "ambiguous_phrases": [
+          {
+            "phrase": "Backend tests cover",
+            "quote": "Backend tests cover"
+          }
+        ],
+        "open_questions": [
+          "What coverage level or minimum set of test cases is required for forecast parsing, error scenarios and cache behavior?"
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "AC9",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L21",
+      "text": "Forecast icons are displayed correctly for each day",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 2,
+        "ambiguous_phrases": [
+          {
+            "phrase": "displayed correctly",
+            "quote": "Forecast icons are displayed correctly for each day"
+          }
+        ],
+        "open_questions": [
+          "What counts as a correct icon for each day, for example the icon URL from AC2 resolving and matching the day's condition?"
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "Each of the 5 forecast days shows the weather icon from its icon URL",
+        "rewrite_status": "proposal"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "AC10",
+      "source_ref": "docs/artifacts/EPMCDMETST-60427/ph01-requirement-analyst/selected_requirements.txt#L22",
+      "text": "Forecast loads within 2 seconds in live mode",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 4,
+        "ambiguous_phrases": [],
+        "open_questions": [
+          "Does 'loads' end when the API response is received or when the forecast section is rendered?"
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    }
+  ],
+  "summary": {
+    "requirement_count": 22,
+    "decisions_needed_count": 17,
+    "rejected_finding_count": 0,
+    "model_scored_count": 22
+  }
+}

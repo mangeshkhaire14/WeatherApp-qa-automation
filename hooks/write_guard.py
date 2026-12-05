@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
@@ -26,7 +27,17 @@ SAFE_PYTHON_MODULES = {
     "scripts.cost_summary",
     "scripts.loop_counter",
     "scripts.readiness_preflight",
+    "scripts.pipeline_state",
+    "scripts.validate_phase01",
+    "scripts.extract_requirements",
+    "scripts.verify_extraction",
+    "scripts.review_requirements",
+    "scripts.classify_ticket",
+    "scripts.knowledge_tool",
+    "scripts.impact_analysis",
 }
+# The Phase 0/1 coordinator is the orchestrator: it owns the ticket's top-level files and .state.
+ORCHESTRATOR_AGENTS = {"orchestrator", "classify-and-plan"}
 SAFE_GIT_COMMANDS = {"status", "diff", "show", "log"}
 SAFE_COMMANDS = {"cat", "dir", "find", "get-childitem", "get-content", "grep", "head", "ls", "pwd", "rg", "tail", "type", "wc"}
 
@@ -65,9 +76,15 @@ def check_write_target(target: str, agent: str, artifact_root: str | Path) -> tu
         return False, "write target is outside the artifact root"
 
     if relative.parts[0] == ".state":
-        if agent == "orchestrator" and len(relative.parts) > 1:
+        if agent in ORCHESTRATOR_AGENTS and len(relative.parts) > 1:
             return True, "orchestrator state write allowed"
         return False, "only the orchestrator may write to .state"
+    if len(relative.parts) >= 3 and relative.parts[1] == ".state":
+        if agent in ORCHESTRATOR_AGENTS:
+            return True, "orchestrator ticket state write allowed"
+        return False, "only the orchestrator may write to .state"
+    if len(relative.parts) == 2 and agent in ORCHESTRATOR_AGENTS:
+        return True, "orchestrator top-level ticket file allowed"
     if len(relative.parts) < 3:
         return False, "write target must be inside a ticket/agent directory"
     ticket, owner = relative.parts[:2]
@@ -96,12 +113,15 @@ def evaluate_event(event: dict[str, Any], *, agent: str, artifact_root: str | Pa
     return True, "tool does not perform a guarded direct write"
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="PreToolUse write guard. Identity: --agent, else STLC_AGENT.")
+    parser.add_argument("--agent", default=None, help="active agent name, hardcoded per agent in its hook command")
+    args = parser.parse_args(argv)
     try:
         event = read_event()
         allowed, reason = evaluate_event(
             event,
-            agent=os.environ.get("STLC_AGENT", ""),
+            agent=args.agent or os.environ.get("STLC_AGENT", ""),
             artifact_root=os.environ.get("STLC_ARTIFACT_ROOT", "docs/artifacts"),
         )
     except (ValueError, json.JSONDecodeError) as exc:

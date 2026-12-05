@@ -1,0 +1,22 @@
+SC1-1: Then the application should call OpenWeatherMap 5-day forecast API
+SC1-2: And display 5 days of forecast data
+SC1-3: And each day should show: date, min/max temperature, weather condition, icon
+SC2-1: Then demo forecast data should be displayed for that city
+SC2-2: Then a generic demo forecast should be shown
+SC3-1: Then min/max temperatures should display in °F
+SC3-2: And the forecast API call should include imperial units parameter
+SC4-1: Then an error message should display: "Forecast currently unavailable"
+SC4-2: And current weather should still be visible and functional
+SC5-1: Then the forecast should be served from cache
+SC5-2: And the API should not be called again
+SC6-1: Then the forecast section should update to show Rome's 5-day forecast
+AC1: New endpoint created: POST /forecast or integrated into /weather response
+AC2: Forecast returns daily data for 5 days including: date, min temp, max temp, condition description, weather icon URL
+AC3: UI displays forecast section below current weather with 5 distinct day cards
+AC4: Forecast respects units preference (metric/imperial)
+AC5: Demo mode provides demo forecast data when API key is absent
+AC6: Forecast caching uses same TTL as current weather (5 minutes) with cache key including city and units
+AC7: Error handling displays user-friendly message on API failure without breaking current weather display
+AC8: Backend tests cover forecast API parsing, error scenarios, and cache behavior
+AC9: Forecast icons are displayed correctly for each day
+AC10 (Non-functional): Forecast loads within 2 seconds in live mode

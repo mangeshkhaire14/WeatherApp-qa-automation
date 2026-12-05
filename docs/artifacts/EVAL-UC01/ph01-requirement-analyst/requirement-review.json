@@ -1,0 +1,289 @@
+{
+  "ticket": "EVAL-UC01",
+  "source": "manual-text",
+  "requirements": [
+    {
+      "requirement_id": "UC01-01",
+      "source_ref": "docs/artifacts/eval-runs/uc01_blind_requirements.txt#L1",
+      "text": "The page should load quickly and be easy to use.",
+      "rule_based": {
+        "vague_terms": [
+          "easy to use",
+          "quickly",
+          "easy"
+        ],
+        "vague_word_count": 3
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 2,
+        "ambiguous_phrases": [
+          {
+            "phrase": "quickly",
+            "quote": "load quickly"
+          },
+          {
+            "phrase": "easy to use",
+            "quote": "easy to use"
+          }
+        ],
+        "open_questions": [
+          "What is the page load-time target in seconds?",
+          "What observable check defines 'easy to use'?"
+        ],
+        "missing_acceptance_criteria": true,
+        "suggested_rewrite": "The page should load within a load-time limit the team must set, and its controls should meet a usability check the team must define.",
+        "rewrite_status": "proposal"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "UC01-02",
+      "source_ref": "docs/artifacts/eval-runs/uc01_blind_requirements.txt#L2",
+      "text": "Return HTTP 400 when the city field is blank.",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 4,
+        "ambiguous_phrases": [
+          {
+            "phrase": "blank",
+            "quote": "city field is blank"
+          }
+        ],
+        "open_questions": [
+          "Does a whitespace-only city value count as blank?"
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "UC01-03",
+      "source_ref": "docs/artifacts/eval-runs/uc01_blind_requirements.txt#L3",
+      "text": "The service must be reliable during normal usage.",
+      "rule_based": {
+        "vague_terms": [
+          "normal usage",
+          "reliable"
+        ],
+        "vague_word_count": 2
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 2,
+        "ambiguous_phrases": [
+          {
+            "phrase": "reliable",
+            "quote": "must be reliable"
+          },
+          {
+            "phrase": "normal usage",
+            "quote": "during normal usage"
+          }
+        ],
+        "open_questions": [
+          "What availability or error-rate target defines 'reliable'?",
+          "What load profile defines 'normal usage'?"
+        ],
+        "missing_acceptance_criteria": true,
+        "suggested_rewrite": "The service must meet a reliability target the team must define under a usage profile the team must define.",
+        "rewrite_status": "proposal"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "UC01-04",
+      "source_ref": "docs/artifacts/eval-runs/uc01_blind_requirements.txt#L4",
+      "text": "Provide intuitive controls for a user to switch cities.",
+      "rule_based": {
+        "vague_terms": [
+          "intuitive"
+        ],
+        "vague_word_count": 1
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 2,
+        "ambiguous_phrases": [
+          {
+            "phrase": "intuitive",
+            "quote": "Provide intuitive controls"
+          }
+        ],
+        "open_questions": [
+          "What observable check defines 'intuitive'?",
+          "Which controls allow switching cities?"
+        ],
+        "missing_acceptance_criteria": true,
+        "suggested_rewrite": "Provide controls that let a user switch cities, validated by a usability check the team must define.",
+        "rewrite_status": "proposal"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "UC01-05",
+      "source_ref": "docs/artifacts/eval-runs/uc01_blind_requirements.txt#L5",
+      "text": "Show relevant forecast information in a reasonable time.",
+      "rule_based": {
+        "vague_terms": [
+          "relevant",
+          "reasonable time"
+        ],
+        "vague_word_count": 2
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 2,
+        "ambiguous_phrases": [
+          {
+            "phrase": "relevant",
+            "quote": "relevant forecast information"
+          },
+          {
+            "phrase": "reasonable time",
+            "quote": "in a reasonable time"
+          }
+        ],
+        "open_questions": [
+          "Which forecast fields are 'relevant'?",
+          "What response-time limit defines a 'reasonable time'?"
+        ],
+        "missing_acceptance_criteria": true,
+        "suggested_rewrite": "Show the forecast information the team defines as required, within a response-time limit the team must set.",
+        "rewrite_status": "proposal"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "UC01-06",
+      "source_ref": "docs/artifacts/eval-runs/uc01_blind_requirements.txt#L6",
+      "text": "The forecast should be displayed appropriately on common devices.",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 1,
+        "ambiguous_phrases": [
+          {
+            "phrase": "appropriately",
+            "quote": "displayed appropriately"
+          },
+          {
+            "phrase": "common devices",
+            "quote": "common devices"
+          }
+        ],
+        "open_questions": [
+          "Which devices and screen sizes are in scope?",
+          "What layout outcome defines 'appropriately'?"
+        ],
+        "missing_acceptance_criteria": true,
+        "suggested_rewrite": "The forecast should be displayed in a layout the team must define for a device list the team must define.",
+        "rewrite_status": "proposal"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "UC01-07",
+      "source_ref": "docs/artifacts/eval-runs/uc01_blind_requirements.txt#L7",
+      "text": "Return HTTP 404 when the city is not found by the forecast service.",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 5,
+        "ambiguous_phrases": [],
+        "open_questions": [],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": false
+    },
+    {
+      "requirement_id": "UC01-08",
+      "source_ref": "docs/artifacts/eval-runs/uc01_blind_requirements.txt#L8",
+      "text": "The forecast response contains exactly five daily entries.",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 5,
+        "ambiguous_phrases": [],
+        "open_questions": [],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": false
+    },
+    {
+      "requirement_id": "UC01-09",
+      "source_ref": "docs/artifacts/eval-runs/uc01_blind_requirements.txt#L9",
+      "text": "Each daily entry shows a high and a low temperature in degrees Celsius.",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 4,
+        "ambiguous_phrases": [],
+        "open_questions": [
+          "What rounding or decimal precision applies to the high and low temperatures?"
+        ],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": true
+    },
+    {
+      "requirement_id": "UC01-10",
+      "source_ref": "docs/artifacts/eval-runs/uc01_blind_requirements.txt#L10",
+      "text": "Requests with latitude outside -90 to 90 return HTTP 400 before any upstream call.",
+      "rule_based": {
+        "vague_terms": [],
+        "vague_word_count": 0
+      },
+      "model": {
+        "status": "scored",
+        "testability_score": 5,
+        "ambiguous_phrases": [],
+        "open_questions": [],
+        "missing_acceptance_criteria": false,
+        "suggested_rewrite": "",
+        "rewrite_status": "none"
+      },
+      "rejected_findings": [],
+      "decisions_needed": false
+    }
+  ],
+  "summary": {
+    "requirement_count": 10,
+    "decisions_needed_count": 7,
+    "rejected_finding_count": 0,
+    "model_scored_count": 10
+  }
+}
