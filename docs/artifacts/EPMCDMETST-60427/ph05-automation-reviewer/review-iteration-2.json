@@ -1,0 +1,39 @@
+{
+  "ticket_id": "EPMCDMETST-60427",
+  "status": "reject",
+  "iteration": 2,
+  "manifest_sha256": "c3b9e58bce98c4e1bde748556ca8363eee69926a30aba0e69f5bc4d7d931b73f",
+  "findings": [
+    {
+      "severity": "high",
+      "finding": "The shared pacing file is written in seconds by automation/api/forecast_rate.py (time.time()) and in milliseconds by automation/ui/utils/forecastRateGate.ts (Date.now()), so each runner misreads the other's entries: Playwright drops pytest's entries as expired, which lets the shared window pass 10 requests per minute, and pytest reads Playwright's entries as current and computes a wait of about 1.8e12 seconds.",
+      "source_refs": [
+        "automation/api/forecast_rate.py",
+        "automation/ui/utils/forecastRateGate.ts"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "TC-023 checks toBeHidden on a role-located region, which also passes when the forecast section is absent, so the 'hidden' class the case expects is not verified in automation/ui/tests/EPMCDMETST-60427/forecast-cards.spec.ts.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-023",
+        "automation/ui/tests/EPMCDMETST-60427/forecast-cards.spec.ts"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "automation/ui/tsconfig.json (the @framework/* alias that both UI specs import) and automation/ui/package.json (the test and typecheck scripts) are not listed in the manifest, so they are neither reviewed nor hash-checked.",
+      "source_refs": [
+        "automation/ui/tests/EPMCDMETST-60427/forecast-cards.spec.ts",
+        "automation/ui/tests/EPMCDMETST-60427/forecast-search.spec.ts"
+      ]
+    },
+    {
+      "severity": "info",
+      "finding": "The city input is still located by role 'textbox' with no accessible name in automation/ui/pages/weather.page.ts, which is unique on this page but would break silently if a second textbox were added.",
+      "source_refs": [
+        "automation/ui/pages/weather.page.ts"
+      ]
+    }
+  ]
+}

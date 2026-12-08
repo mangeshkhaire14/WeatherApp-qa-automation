@@ -1,0 +1,35 @@
+{
+  "ticket_id": "EPMCDMETST-60427",
+  "status": "approve_with_concerns",
+  "iteration": 3,
+  "manifest_sha256": "6f62802237cd543776023d83ae1edaf8768fef7789cad11488d3b82f76f3b163",
+  "findings": [
+    {
+      "severity": "high",
+      "finding": "TC-023 cannot pass on the shipped SUT: the forecast section carries the 'hidden' class (display: none !important, style.css L322; index.html L78), and the role locator getByRole('region', '5-Day Forecast') excludes hidden elements, so the new toHaveCount(1) check and the toHaveClass check fail; the 'hidden' class is therefore still not verified by a working assertion (round 2 finding 2 open).",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-023",
+        "automation/ui/tests/EPMCDMETST-60427/forecast-cards.spec.ts",
+        "automation/ui/pages/weather.page.ts"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "The bounded lock retry sleeps a fixed 25 ms between polls (LOCK_POLL_S in automation/api/forecast_rate.py L37 used at L112; LOCK_POLL_MS in automation/ui/utils/forecastRateGate.ts L32 used at L115), which is a fixed wait in the literal sense of the no-fixed-waits rule; it is bounded to 10 s, waits on the lock rather than on SUT state, and does not change any assertion, so it is low rather than medium.",
+      "source_refs": [
+        "automation/api/forecast_rate.py",
+        "automation/ui/utils/forecastRateGate.ts"
+      ]
+    },
+    {
+      "severity": "info",
+      "finding": "TC-024 and TC-030 check the forecast section with toBeHidden on the role locator, which also passes if the section is absent from the DOM; the section exists in the SUT (index.html L78), so this is not a false pass today, but the check cannot detect removal.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-024",
+        "EPMCDMETST-60427-TC-030",
+        "automation/ui/tests/EPMCDMETST-60427/forecast-search.spec.ts"
+      ]
+    }
+  ],
+  "cap_applied": "iteration cap: reject changed to approve_with_concerns at iteration 3 or later"
+}

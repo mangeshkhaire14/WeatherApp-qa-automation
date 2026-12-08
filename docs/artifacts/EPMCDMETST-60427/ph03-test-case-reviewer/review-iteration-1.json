@@ -1,0 +1,120 @@
+{
+  "ticket_id": "EPMCDMETST-60427",
+  "status": "reject",
+  "iteration": 1,
+  "findings": [
+    {
+      "severity": "medium",
+      "finding": "TC-024 and TC-027 expect the current-weather search to fail for 'London!', but the SUT /weather route does not validate city characters in demo mode (WeatherAppAIDemo app.py L136-160, get_demo_weather returns 200 for any city), so the weather card is shown and script.js (L53-55, L78) requests /api/forecast/London!; that returns 400 INVALID_INPUT and shows the forecast error box. TC-027 expects no forecast request, which is wrong.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-024",
+        "EPMCDMETST-60427-TC-027",
+        "SC1-1"
+      ]
+    },
+    {
+      "severity": "medium",
+      "finding": "Cases use an exclamation mark as the invalid city example, but the user-approved plan correction (pipeline_state user_corrections 2026-12-06T09:30:45Z and 09:38:35Z; ph1_test_plan.md Test Data L62) specifies '%'. The decisions_needed entry saying the plan still needs correction is stale.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-024",
+        "EPMCDMETST-60427-TC-027",
+        "EPMCDMETST-60427-TC-030",
+        "EPMCDMETST-60427-TC-032",
+        "EPMCDMETST-60427-TC-036",
+        "AC8"
+      ]
+    },
+    {
+      "severity": "medium",
+      "finding": "TC-010 to TC-018 steps call aggregate_daily_forecast directly, which is not a user action and not an API or UI test; the plan's test types are API and UI (ph1_test_plan.md L67-73) and the placement of these checks is an open decision (Open Questions L113). As written a tester cannot run these steps through the API or UI.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-010",
+        "EPMCDMETST-60427-TC-011",
+        "EPMCDMETST-60427-TC-012",
+        "EPMCDMETST-60427-TC-013",
+        "EPMCDMETST-60427-TC-014",
+        "EPMCDMETST-60427-TC-015",
+        "EPMCDMETST-60427-TC-016",
+        "EPMCDMETST-60427-TC-017",
+        "EPMCDMETST-60427-TC-018",
+        "AC8"
+      ]
+    },
+    {
+      "severity": "medium",
+      "finding": "TC-038 is not runnable as written: step 1 is a live-branch cache write that the case itself says is not reachable in demo mode, and step 2 requires waiting past FORECAST_CACHE_TTL, which is 10800 s (3 h) per pipeline_state user_corrections and SUT config.py L38. The case gives no way to do either step.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-038",
+        "AC6"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "TC-040, TC-041 and TC-042 say 'force an upstream failure' or 'circuit open' without a method. The plan does not mock the upstream call (ph1_test_plan.md L15, L60), so a tester has no stated way to produce the failure. The status is not_tested_demo_mode, so this does not block the run, but the steps are not clear enough to run once the decision is made.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-040",
+        "EPMCDMETST-60427-TC-041",
+        "EPMCDMETST-60427-TC-042",
+        "SC4-1",
+        "AC7"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "TC-014 expects the condition to be 'the description of that slot', but SUT aggregation_engine.py L86 applies .title() to the description, so a tester comparing exact text will fail a correct build. The expected text should state the title-cased form.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-014",
+        "AC2"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "AC5 says demo data is provided 'when API key is absent', but no case tests the absent-key path; every case sets WEATHER_API_KEY and OPENWEATHER_API_KEY to DEMO_MODE. The SUT default is DEMO_MODE when the variable is missing (forecast_service.py L44), so a case or a stated decision is needed for this path.",
+      "source_refs": [
+        "AC5",
+        "EPMCDMETST-60427-TC-001",
+        "EPMCDMETST-60427-TC-004"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "TC-011, TC-012, TC-014, TC-015, TC-017 and TC-018 extend the AC8 parsing checks beyond plan scenarios 4 to 6, but the plan lists the minimum set of parsing checks as an open decision (ph1_test_plan.md Open Questions L114). They are blocked, so they do not run, but they are written as a fixed set before that decision.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-011",
+        "EPMCDMETST-60427-TC-012",
+        "EPMCDMETST-60427-TC-014",
+        "EPMCDMETST-60427-TC-015",
+        "EPMCDMETST-60427-TC-017",
+        "EPMCDMETST-60427-TC-018",
+        "AC8"
+      ]
+    },
+    {
+      "severity": "info",
+      "finding": "Expected values for TC-001, TC-002 and TC-004 check structure only (status, city, five records). Whether expected temperatures come from the SUT demo data is an open decision (ph1_test_plan.md L65, L112).",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-001",
+        "EPMCDMETST-60427-TC-002",
+        "EPMCDMETST-60427-TC-004"
+      ]
+    },
+    {
+      "severity": "info",
+      "finding": "Latency cases TC-034 to TC-036 are blocked on the measurement point, while the user approved latency testing in demo mode (user_corrections 2026-12-05T16:19:16Z and 16:39:00Z). The block matches the plan, but the decision must be made before the run.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-034",
+        "EPMCDMETST-60427-TC-035",
+        "EPMCDMETST-60427-TC-036",
+        "AC10"
+      ]
+    },
+    {
+      "severity": "info",
+      "finding": "Per-client rate limit of 10 per minute on /api/forecast (SUT app.py L111) is an open decision in the plan and decisions_needed. The case set sends more than 10 forecast GETs in one run, so the run approach must be decided before execution.",
+      "source_refs": [
+        "SC6-1",
+        "EPMCDMETST-60427-TC-028"
+      ]
+    }
+  ]
+}

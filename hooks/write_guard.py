@@ -35,9 +35,17 @@ SAFE_PYTHON_MODULES = {
     "scripts.classify_ticket",
     "scripts.knowledge_tool",
     "scripts.impact_analysis",
+    "scripts.validate_phase2",
+    "scripts.check_test_cases",
+    "scripts.review_test_cases",
+    "scripts.check_automation",
+    "scripts.review_automation",
 }
 # The Phase 0/1 coordinator is the orchestrator: it owns the ticket's top-level files and .state.
-ORCHESTRATOR_AGENTS = {"orchestrator", "classify-and-plan"}
+ORCHESTRATOR_AGENTS = {"orchestrator", "classify-and-plan", "phase25-coordinator"}
+# Agents that may write to shared automation folders in the repo (relative to the repo root).
+# Ticket tests go under <folder>/tests/<TICKET>/; shared pages, fixtures and utils sit beside them.
+AUTOMATION_AGENTS = {"ph04-automation-author": ("automation/api", "automation/ui")}
 SAFE_GIT_COMMANDS = {"status", "diff", "show", "log"}
 SAFE_COMMANDS = {"cat", "dir", "find", "get-childitem", "get-content", "grep", "head", "ls", "pwd", "rg", "tail", "type", "wc"}
 
@@ -60,16 +68,33 @@ def _safe_shell_command(command: str) -> bool:
     return executable in SAFE_COMMANDS or executable in {"pytest", "flake8", "bandit"}
 
 
-def check_write_target(target: str, agent: str, artifact_root: str | Path) -> tuple[bool, str]:
-    """Allow writes only to docs/artifacts/<ticket>/<agent>/, or orchestrator .state."""
+def _under(path: Path, base: Path) -> bool:
+    try:
+        path.relative_to(base)
+    except ValueError:
+        return False
+    return True
+
+
+def check_write_target(
+    target: str,
+    agent: str,
+    artifact_root: str | Path,
+    repo_root: str | Path | None = None,
+) -> tuple[bool, str]:
+    """Allow writes only to docs/artifacts/<ticket>/<agent>/, orchestrator .state, or the agent's automation folders."""
     if not agent or agent in {".", ".."} or not re.fullmatch(r"[A-Za-z0-9_.-]+", agent):
         return False, "STLC_AGENT must name the active agent"
 
     root = Path(artifact_root).expanduser().resolve()
+    repo = Path(repo_root or Path.cwd()).expanduser().resolve()
     path = Path(target).expanduser()
     if not path.is_absolute():
         path = Path.cwd() / path
     resolved = path.resolve()
+    for folder in AUTOMATION_AGENTS.get(agent, ()):
+        if _under(resolved, (repo / folder).resolve()):
+            return True, f"automation folder write allowed for {agent!r}"
     try:
         relative = resolved.relative_to(root)
     except ValueError:
@@ -95,7 +120,13 @@ def check_write_target(target: str, agent: str, artifact_root: str | Path) -> tu
     return False, f"agent {agent!r} may not write to {owner!r} artifacts"
 
 
-def evaluate_event(event: dict[str, Any], *, agent: str, artifact_root: str | Path) -> tuple[bool, str]:
+def evaluate_event(
+    event: dict[str, Any],
+    *,
+    agent: str,
+    artifact_root: str | Path,
+    repo_root: str | Path | None = None,
+) -> tuple[bool, str]:
     tool_name = str(event.get("tool_name", "")).lower()
     tool_input = event.get("tool_input") or {}
     if tool_name in DIRECT_WRITE_TOOLS:
@@ -104,7 +135,7 @@ def evaluate_event(event: dict[str, Any], *, agent: str, artifact_root: str | Pa
         target = tool_input.get("file_path") or tool_input.get("path") or tool_input.get("notebook_path")
         if not isinstance(target, str):
             return False, "write tool did not provide a target path"
-        return check_write_target(target, agent, artifact_root)
+        return check_write_target(target, agent, artifact_root, repo_root)
 
     if tool_name == "bash" and isinstance(tool_input, dict):
         command = str(tool_input.get("command", ""))

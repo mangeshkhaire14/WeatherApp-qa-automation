@@ -1,0 +1,12 @@
+{
+  "ticket": "EPMCDMETST-60427",
+  "passed": true,
+  "review_status": "approve_with_concerns",
+  "iteration": 3,
+  "cap_applied": "iteration cap: reject changed to approve_with_concerns at iteration 3 or later",
+  "manifest_sha256_matches": true,
+  "open_high_findings": [
+    "TC-023 cannot pass on the shipped SUT: the forecast section carries the 'hidden' class (display: none !important, style.css L322; index.html L78), and the role locator getByRole('region', '5-Day Forecast') excludes hidden elements, so the new toHaveCount(1) check and the toHaveClass check fail; the 'hidden' class is therefore still not verified by a working assertion (round 2 finding 2 open)."
+  ],
+  "note": "passed reflects the hash binding only; the review verdict is approve_with_concerns via cap with an open high finding"
+}

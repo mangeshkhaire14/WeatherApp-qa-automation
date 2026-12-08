@@ -1,0 +1,93 @@
+{
+  "ticket_id": "EPMCDMETST-60427",
+  "status": "approve_with_concerns",
+  "iteration": 4,
+  "cases_sha256": "4f1b86105490eeded8531fad8b43cefc27ee902472ba78d2edde84916ec842a5",
+  "findings": [
+    {
+      "severity": "medium",
+      "finding": "Plan Test Scenarios 4 to 6 (daily high and low from forecast slots, condition from the most severe slot, at most five days sorted by date; AC2, AC8) have no case; the gap is explained only by the pipeline-state answer of 2026-12-06T10:23:40Z, not by the plan or the case file decisions_needed, and the plan still lists these checks as in scope pending a placement decision. The only daily min/max check, TC-008, runs on static demo data and does not exercise the derivation.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-008",
+        "AC2",
+        "AC8",
+        "SC1-2"
+      ]
+    },
+    {
+      "severity": "medium",
+      "finding": "TC-034, TC-035 and TC-036 step 1 asks the tester to record the server-side elapsed time, but no method is given (no timing log, instrumentation or tool), and the recorded decision says 'when the response arrives, server side', which mixes the client receipt point with the server point; a tester cannot run these steps as written without asking.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-034",
+        "EPMCDMETST-60427-TC-035",
+        "EPMCDMETST-60427-TC-036",
+        "AC10"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "TC-033 expects a message that 'says the city name cannot be blank', which is not an exact expected value; the SUT validator text is 'City name cannot be blank.' (input_validator.py L24), so the expected message should be stated exactly to make pass or fail unambiguous.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-033",
+        "AC8"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "The rate-limit decision (user, 2026-12-06T09:58:29Z: runs paced to stay under 10 forecast requests per minute, no case removed) is not stated in any case or precondition; the forecast cases together send roughly 30 requests, so TC-001, TC-019 and TC-025 give no pacing instruction and a tester could hit HTTP 429 from the app limit.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-001",
+        "EPMCDMETST-60427-TC-019",
+        "EPMCDMETST-60427-TC-025"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "Scope decisions made in the Phase 2 answers are not recorded in the case file decisions_needed: the AC5 absent-key path is left out although TC-001 and TC-004 trace to AC5, the AC8 aggregation checks are out of this run (see the Scenario 4 to 6 finding above), and the lat and lon path, Chrome version and sign-off owner are left out; the gaps in case numbering (IDs 010 to 016, 018 and 021) are also not explained in the file.",
+      "source_refs": [
+        "AC5",
+        "AC8",
+        "EPMCDMETST-60427-TC-001",
+        "EPMCDMETST-60427-TC-004"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "TC-022 has traceability AC3 only, but its expected result also checks the day cards that SC1-3 requires for each day; traceability should name every requirement the case checks.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-022",
+        "AC3",
+        "SC1-3"
+      ]
+    },
+    {
+      "severity": "info",
+      "finding": "The generic upstream error path (forecast_service.py L83, 'Unable to load forecast. Please try again later.') has no case, not even as not_tested_demo_mode; DN-04 records it as out of scope for this run, so the gap is explained, but the case file gives no row for it.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-040",
+        "AC7"
+      ]
+    },
+    {
+      "severity": "info",
+      "finding": "No UI case covers an empty search, which shows 'Please enter a city name' (script.js L31-32); an empty input edge case on the page is not exercised by any case, although the API empty segment is covered by TC-009.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-009",
+        "AC8"
+      ]
+    },
+    {
+      "severity": "info",
+      "finding": "The not_tested_demo_mode cases TC-037 to TC-042 repeat the reason for not running in their step text, while the recorded decision says the case has no runnable steps and the reason stays in the plan; this is consistent in status and is a presentation note only.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-037",
+        "EPMCDMETST-60427-TC-038",
+        "EPMCDMETST-60427-TC-039",
+        "EPMCDMETST-60427-TC-040",
+        "EPMCDMETST-60427-TC-041",
+        "EPMCDMETST-60427-TC-042"
+      ]
+    }
+  ],
+  "cap_applied": "iteration cap: reject changed to approve_with_concerns at iteration 3 or later"
+}

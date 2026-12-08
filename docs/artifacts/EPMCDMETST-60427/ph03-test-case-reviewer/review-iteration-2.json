@@ -1,0 +1,71 @@
+{
+  "ticket_id": "EPMCDMETST-60427",
+  "status": "reject",
+  "iteration": 2,
+  "findings": [
+    {
+      "severity": "medium",
+      "finding": "TC-010 to TC-018 are now explicitly blocked_decision, but their steps still read 'Using the placement chosen in decisions_needed' with no concrete action, so they cannot be run from the text as written. Iteration 1 finding still open until the AC8 placement decision is made.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-010",
+        "EPMCDMETST-60427-TC-011",
+        "EPMCDMETST-60427-TC-012",
+        "EPMCDMETST-60427-TC-013",
+        "EPMCDMETST-60427-TC-014",
+        "EPMCDMETST-60427-TC-015",
+        "EPMCDMETST-60427-TC-016",
+        "EPMCDMETST-60427-TC-017",
+        "EPMCDMETST-60427-TC-018",
+        "AC8"
+      ]
+    },
+    {
+      "severity": "medium",
+      "finding": "TC-038 is still not runnable: step 2 requires waiting past FORECAST_CACHE_TTL (10800 s, SUT config.py L38) with no stated method, and step 3 checks an 'upstream call count' that the endpoint does not expose (the response carries only cache_hit and stale, forecast_service.py L124-130). The expected text also has a typo ('a environment'). Iteration 1 finding still open.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-038",
+        "AC6"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "TC-040, TC-041 and TC-042 still say 'by the method chosen in decisions_needed (undecided)' and give no failure-producing step. The method is now listed in decisions_needed, so this is tracked, but the steps are still not runnable once the status changes. Iteration 1 finding still open.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-040",
+        "EPMCDMETST-60427-TC-041",
+        "EPMCDMETST-60427-TC-042",
+        "SC4-1",
+        "AC7"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "Open questions in ph1_test_plan.md for the lat and lon query path, the error-box text for a later error-path run, the generic upstream error message, and the cache backend and TTL for a later caching run are not carried into decisions_needed of ph2_test_cases.json, so the case set does not track them.",
+      "source_refs": [
+        "AC7",
+        "AC8",
+        "EPMCDMETST-60427-TC-037",
+        "EPMCDMETST-60427-TC-040"
+      ]
+    },
+    {
+      "severity": "info",
+      "finding": "Latency cases TC-034 to TC-036 still use 'response received' as a placeholder measurement point while the plan lists it as open. They are blocked, so they do not run. The decision must be made before the run. Iteration 1 note still open.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-034",
+        "EPMCDMETST-60427-TC-035",
+        "EPMCDMETST-60427-TC-036",
+        "AC10"
+      ]
+    },
+    {
+      "severity": "info",
+      "finding": "The per-client limit of 10 per minute on /api/forecast (SUT app.py L111) is still undecided. Running the planned cases in one minute would send more than 10 forecast requests (for example TC-001, TC-019 and TC-025 each search for London). The run approach must be decided before execution. Iteration 1 note still open.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-001",
+        "EPMCDMETST-60427-TC-019",
+        "EPMCDMETST-60427-TC-025"
+      ]
+    }
+  ]
+}

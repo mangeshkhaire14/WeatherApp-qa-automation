@@ -1,0 +1,43 @@
+[
+  {
+    "severity": "info",
+    "finding": "The round 3 high on TC-023 is resolved: the forecast section is now located by id #forecastSection (weather.page.ts L29), and the test checks that it exists once, carries the 'hidden' class (index.html L78), is hidden, and that no article cards are shown; the cards are article elements (script.js L101), so the count check is meaningful.",
+    "source_refs": [
+      "EPMCDMETST-60427-TC-023",
+      "automation/ui/tests/EPMCDMETST-60427/forecast-cards.spec.ts",
+      "automation/ui/pages/weather.page.ts"
+    ]
+  },
+  {
+    "severity": "low",
+    "finding": "The bounded lock retry still sleeps a fixed 25 ms between polls (LOCK_POLL_S defined at automation/api/forecast_rate.py L37 and used at L112; LOCK_POLL_MS defined at automation/ui/utils/forecastRateGate.ts L32 and used at L115); it is capped at 10 s, waits on the lock rather than on SUT state, and changes no assertion, so it stays low (DN-U still open).",
+    "source_refs": [
+      "automation/api/forecast_rate.py",
+      "automation/ui/utils/forecastRateGate.ts"
+    ]
+  },
+  {
+    "severity": "low",
+    "finding": "The manifest decision DN-A says the three latency tests are 'present, tagged and skipped' with assertion bodies, but automation/api/tests/EPMCDMETST-60427/test_forecast_latency.py is fully commented out, so pytest reports no skips for TC-034 to TC-036; the decision text should match the deferred entry in the manifest.",
+    "source_refs": [
+      "automation/api/tests/EPMCDMETST-60427/test_forecast_latency.py"
+    ]
+  },
+  {
+    "severity": "info",
+    "finding": "TC-024 and TC-030 check the forecast section with toBeHidden on #forecastSection, which also passes if the section is absent from the DOM; the section exists in the SUT (index.html L78) and TC-023 checks its presence, so this is not a false pass today but it cannot detect removal in TC-024 or TC-030.",
+    "source_refs": [
+      "EPMCDMETST-60427-TC-024",
+      "EPMCDMETST-60427-TC-030",
+      "automation/ui/tests/EPMCDMETST-60427/forecast-search.spec.ts"
+    ]
+  },
+  {
+    "severity": "info",
+    "finding": "The pacing window is file-based state shared across tests and runs by design (DN-E, DN-S); waits are computed from the oldest stamp and a stale or foreign state file fails closed (DN-Q), and no flake was found from the sharing itself.",
+    "source_refs": [
+      "automation/api/forecast_rate.py",
+      "automation/ui/utils/forecastRateGate.ts"
+    ]
+  }
+]

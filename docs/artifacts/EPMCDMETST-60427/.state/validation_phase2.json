@@ -1,0 +1,25 @@
+{
+  "ticket": "EPMCDMETST-60427",
+  "passed": true,
+  "not_testable_demo": [
+    "AC6",
+    "AC7",
+    "SC4-1",
+    "SC4-2",
+    "SC5-1",
+    "SC5-2"
+  ],
+  "cases": {
+    "valid": true,
+    "errors": [],
+    "sha256": "23cc89585007db456a3fa8a29b4f2825d866e0472d6af07786c33d246792557b",
+    "case_count": 33,
+    "uncovered_requirements": [],
+    "blocked_cases": []
+  },
+  "review": {
+    "valid": true,
+    "errors": [],
+    "status": "approve_with_concerns"
+  }
+}

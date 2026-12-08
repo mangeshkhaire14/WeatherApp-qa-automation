@@ -1,0 +1,84 @@
+{
+  "ticket_id": "EPMCDMETST-60427",
+  "status": "approve_with_concerns",
+  "iteration": 5,
+  "cases_sha256": "23cc89585007db456a3fa8a29b4f2825d866e0472d6af07786c33d246792557b",
+  "findings": [
+    {
+      "severity": "medium",
+      "finding": "EPMCDMETST-60427-TC-034, TC-035 and TC-036 step 1 ask the tester to record the server-side elapsed time from receipt to send, but name no way to observe those server-side points through the API (no timing log, instrumentation or tool), so the measurement cannot be run as written and the AC10 measurement method is still open.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-034",
+        "EPMCDMETST-60427-TC-035",
+        "EPMCDMETST-60427-TC-036",
+        "AC10"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "The DEFERRED entry in decisions_needed cites DN-A for EPMCDMETST-60427-TC-034 to TC-036, but decisions_needed has no DN-A entry, so the open measurement question cannot be traced from the case file.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-034",
+        "EPMCDMETST-60427-TC-035",
+        "EPMCDMETST-60427-TC-036",
+        "AC10"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "EPMCDMETST-60427-TC-036 expects the 400 response to be 'received within 2 seconds', while its step 1 stops the clock when the server sends the response, so the pass point is inconsistent for AC10.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-036",
+        "AC10"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "The Phase 2 decision that the AC8 aggregation checks stay out of the demo run (pipeline state 2026-12-06T10:23:40Z) explains why plan Scenarios 4 to 6 have no cases (EPMCDMETST-60427-TC-008, AC2, AC8, SC1-2), but the case file decisions_needed and the plan, which still lists these checks as in scope pending a placement decision, do not record it, and the AC5 absent-key exclusion (EPMCDMETST-60427-TC-001, EPMCDMETST-60427-TC-004, AC5) is also missing from decisions_needed.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-008",
+        "EPMCDMETST-60427-TC-001",
+        "EPMCDMETST-60427-TC-004",
+        "AC2",
+        "AC5",
+        "AC8",
+        "SC1-2"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "EPMCDMETST-60427-TC-033 expects a message that 'says the city name cannot be blank', but the SUT returns 'City name cannot be blank.' (input_validator.py L24), so the expected text should be stated exactly.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-033",
+        "AC8"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "The user decision that runs are paced to stay under 10 forecast requests per minute (pipeline state 2026-12-06T09:58:29Z) is not stated in EPMCDMETST-60427-TC-001, TC-019 or TC-025, so a tester has no pacing instruction and could hit the app rate limit.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-001",
+        "EPMCDMETST-60427-TC-019",
+        "EPMCDMETST-60427-TC-025"
+      ]
+    },
+    {
+      "severity": "low",
+      "finding": "EPMCDMETST-60427-TC-022 has traceability AC3 only, but its expected result also checks the one-card-per-day requirement of SC1-3.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-022",
+        "AC3",
+        "SC1-3"
+      ]
+    },
+    {
+      "severity": "info",
+      "finding": "No UI case covers an empty city search, which the page handles separately from the API (script.js L31-32), while the API empty segment is covered only by EPMCDMETST-60427-TC-009.",
+      "source_refs": [
+        "EPMCDMETST-60427-TC-009",
+        "AC8"
+      ]
+    }
+  ],
+  "cap_applied": "iteration cap: reject changed to approve_with_concerns at iteration 3 or later"
+}

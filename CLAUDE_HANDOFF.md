@@ -154,3 +154,32 @@ Decisions still open:
 - Whether open questions alone flag a requirement for decision (currently yes).
 
 Next: run the probe (`docs/hook-registration-proposal.md`), then test the agent one step at a time (`docs/agent-test-plan.md`). Nothing is committed or pushed.
+
+## Current status and next steps (Phases 2-5 build)
+
+- Tests: 139 pass; flake8 and bandit clean. Nothing committed.
+- Phase 0/1: gate passed for EPMCDMETST-60427.
+- Phase 2: gate built (`qa_pipeline/phase2_gate.py`, `scripts/validate_phase2.py`) and passes. Phase 3 review was re-bound to the current cases hash but its findings predate the last fixes; re-review is pending a decision.
+- Phase 4 author (`ph04-automation-author`): API tests in `automation/api/tests/<TICKET>/` (pytest); UI tests in `automation/ui/tests/<TICKET>/` (Playwright TypeScript, Chrome channel). Shared code in `automation/ui/` (package, config, pages, fixtures, utils) and `automation/api/conftest.py`.
+- Phase 5 reviewer (`ph05-automation-reviewer`) and coordinator (`phase25-coordinator`, human gate after Phase 5) are built. Nothing run on a ticket yet.
+- Write guard allows `ph04-automation-author` to write under `automation/api` and `automation/ui`. Per-agent registration still pending the identity probe.
+- Not yet run: `npm install` in `automation/ui`; any Playwright run; any Phase 4/5 run.
+
+Next steps, in order:
+1. Decide EPMCDMETST-60427 Phase 3: re-review (iteration 4) or accept current approve_with_concerns.
+2. Run `npm install` in `automation/ui` and confirm the Playwright config loads.
+3. With user approval, run `phase25-coordinator` on EPMCDMETST-60427.
+4. Resolve open decisions: units preference, non-demo failure method, error box element, generic upstream error text, cache backend and TTL, Chrome version pin, sign-off owner for untested caching and error risk.
+5. Plugin install (`claude-stlc-plugin-template`) is left alone for now.
+
+Do not commit `logs/tool-trace.jsonl` or `docs/artifacts/PROBE/`.
+
+## Resume point (EPMCDMETST-60427, Phases 2-5)
+
+- Implementation of Phases 2-5 is done. Gates pass: Phase 2 (33 cases), Phase 3 iteration 5 (approve_with_concerns, cap applied), Phase 4 check valid, Phase 5 round 4 (approve_with_concerns, manifest hash bound).
+- TC-034 to TC-036 (AC10 latency) stay planned; their code is commented out and listed under `deferred` in the manifest (DN-A).
+- TC-023 now locates the forecast section by `#forecastSection`. Not yet verified in a browser.
+- Not done: no pytest or Playwright run against the app; TypeScript typecheck not re-run after the latest edits.
+- Human gate is not recorded. Do not write `.state/gate_phase25.json` until the user decides.
+- The state file's current phase reads `fix-comments` (auto-advanced by the tool; Phase 6 is out of scope).
+- Next: run the tests against the app in demo mode (pytest in `automation/api`, Playwright in `automation/ui`), then the human gate decision.

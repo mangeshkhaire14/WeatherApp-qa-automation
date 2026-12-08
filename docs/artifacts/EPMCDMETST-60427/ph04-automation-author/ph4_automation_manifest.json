@@ -1,0 +1,168 @@
+{
+  "ticket": "EPMCDMETST-60427",
+  "generated_at": "2026-12-06",
+  "framework": "pytest; playwright-ts",
+  "files": [
+    {
+      "path": "automation/api/conftest.py",
+      "sha256": "f964eb0a3230a377f555e77086a0b134963145857f4a9d8fe89b38f55956d830",
+      "case_ids": []
+    },
+    {
+      "path": "automation/api/forecast_rate.py",
+      "sha256": "8e30737e387a2b563a84dabb72f2d296000e822f1bde89898b884433ed73f7ae",
+      "case_ids": []
+    },
+    {
+      "path": "automation/api/latency.py",
+      "sha256": "6452f152ae89acc569ff4c34ca6be94f06121959e09ed2938e434b68be437dad",
+      "case_ids": []
+    },
+    {
+      "path": "automation/api/pytest.ini",
+      "sha256": "6c6ccf864e8f2d2e0223ee8e39bfde660c12435aa37d81e2b14000a6bee15003",
+      "case_ids": []
+    },
+    {
+      "path": "automation/api/tests/EPMCDMETST-60427/test_forecast_content.py",
+      "sha256": "0c33be7d7880be7c0d13ce1d1d8e9679c646ebe0f2699b6c3421196a43169072",
+      "case_ids": [
+        "EPMCDMETST-60427-TC-001",
+        "EPMCDMETST-60427-TC-002",
+        "EPMCDMETST-60427-TC-004",
+        "EPMCDMETST-60427-TC-005",
+        "EPMCDMETST-60427-TC-008",
+        "EPMCDMETST-60427-TC-017",
+        "EPMCDMETST-60427-TC-031"
+      ]
+    },
+    {
+      "path": "automation/api/tests/EPMCDMETST-60427/test_forecast_latency.py",
+      "sha256": "b05a46d5cbbad72694680db53920d61efd745d477d2b6bdc2e094b4e552ae33d",
+      "case_ids": [
+        "EPMCDMETST-60427-TC-034",
+        "EPMCDMETST-60427-TC-035",
+        "EPMCDMETST-60427-TC-036"
+      ]
+    },
+    {
+      "path": "automation/api/tests/EPMCDMETST-60427/test_forecast_validation.py",
+      "sha256": "1034a10c8b2bd4fbd30850dcaad6b39722eb553529d5400d3bb24ab65b640b88",
+      "case_ids": [
+        "EPMCDMETST-60427-TC-003",
+        "EPMCDMETST-60427-TC-006",
+        "EPMCDMETST-60427-TC-009",
+        "EPMCDMETST-60427-TC-032",
+        "EPMCDMETST-60427-TC-033"
+      ]
+    },
+    {
+      "path": "automation/ui/package-lock.json",
+      "sha256": "1a76020c46c886cf4c559afe4990ae5a0698c61b85bbf2f3c67e1d7ea971385b",
+      "case_ids": []
+    },
+    {
+      "path": "automation/ui/package.json",
+      "sha256": "f2d13e40eb006988a6ac4f1de0a6e252d60f90f628a3df9d8fb49806c4d348d2",
+      "case_ids": []
+    },
+    {
+      "path": "automation/ui/pages/weather.page.ts",
+      "sha256": "31f11dca57390e881abb0edca105c23356a209f53cb9cba54028e88f7a8a0e00",
+      "case_ids": []
+    },
+    {
+      "path": "automation/ui/playwright.config.ts",
+      "sha256": "7fcff786641c2f4cbb8a42cbecac669b1b331f6cb319e6243c05ba8a92fb498e",
+      "case_ids": []
+    },
+    {
+      "path": "automation/ui/tests/EPMCDMETST-60427/forecast-cards.spec.ts",
+      "sha256": "17d8795e48378100e842e858aae4d29aa1f20edab18f0874fe0ce7adcd75fd8e",
+      "case_ids": [
+        "EPMCDMETST-60427-TC-007",
+        "EPMCDMETST-60427-TC-019",
+        "EPMCDMETST-60427-TC-020",
+        "EPMCDMETST-60427-TC-022",
+        "EPMCDMETST-60427-TC-023"
+      ]
+    },
+    {
+      "path": "automation/ui/tests/EPMCDMETST-60427/forecast-search.spec.ts",
+      "sha256": "f3a1f0c3454f77469d5aa6f5b32f91de1838c16d76e7a5dc4b4cc3cd710278d2",
+      "case_ids": [
+        "EPMCDMETST-60427-TC-024",
+        "EPMCDMETST-60427-TC-025",
+        "EPMCDMETST-60427-TC-026",
+        "EPMCDMETST-60427-TC-027",
+        "EPMCDMETST-60427-TC-028",
+        "EPMCDMETST-60427-TC-029",
+        "EPMCDMETST-60427-TC-030"
+      ]
+    },
+    {
+      "path": "automation/ui/tsconfig.json",
+      "sha256": "be7763cea9bf8e56bbef77313053e4e7b0906faaa191b82eeb3256678997bf54",
+      "case_ids": []
+    },
+    {
+      "path": "automation/ui/utils/demoData.ts",
+      "sha256": "32c4d27568be8c2307638b76bf3ac2bb5aa82896ecbaf98d018057381fb865d9",
+      "case_ids": []
+    },
+    {
+      "path": "automation/ui/utils/externalHosts.ts",
+      "sha256": "4582b246d05198691bd28b84a1c067e3af00579a57b674a60072e1d92e0bd8a0",
+      "case_ids": []
+    },
+    {
+      "path": "automation/ui/utils/forecastRateGate.ts",
+      "sha256": "caeeb1f446c485f70663586914cced7d7b4aad3927c7086b62e1b5193799b0e3",
+      "case_ids": []
+    },
+    {
+      "path": "automation/ui/utils/networkLog.ts",
+      "sha256": "159335652325002fa01a8de8ef02a8de65e64cac0358ec39a26fdef612a6d2e1",
+      "case_ids": []
+    }
+  ],
+  "decisions_needed": [
+    "DN-A (TC-034, TC-035, TC-036): the case file asks for the server-side elapsed time but gives no measurement method. The three tests are present, tagged and skipped with the reason. Their assertion bodies call one shared helper, automation/api/latency.py (assert_within_target, LATENCY_TARGET_S = 2.0). measure_elapsed raises NotImplementedError until MEASUREMENT_METHOD is decided and implemented, so unskipping without the decision fails closed. No server-side timing source is invented. TC-034 and TC-035 check elapsed time only (the case gives no status); TC-036 also checks HTTP 400, as the case expected.",
+    "DN-B (TC-007, tagged api and ui): implemented as a Playwright spec, forecast-cards.spec.ts. The API part (six-field record check) uses the Playwright request fixture on GET /api/forecast/London. The UI part (icon src per card) is a page check. Reason: the checker accepts a ui-tagged case only in a Playwright spec, and the page check needs the browser. No pytest file lists TC-007.",
+    "DN-C (TC-026, TC-034 to TC-036 tags): TC-026 is tagged ui and is implemented in Playwright. TC-034 to TC-036 carry no api or ui tag (performance only); they are implemented in pytest because they target the endpoint. Confirm the layer.",
+    "DN-D (TC-033): the case says the message says the city name cannot be blank. The exact text is taken from src/weather_app/validators/input_validator.py L24: 'City name cannot be blank.' The case file itself is not changed.",
+    "DN-E (rate limit, all forecast tests): the SUT limit is 10 per minute per client (src/weather_app/app.py L111). Pacing: at most 10 forecast requests in any 60 s rolling window, plus a 1 s safety margin (the MARGIN value is this run's choice, not from the case file). Every forecast-endpoint call is counted, including 400, 404 and 405 responses, which is conservative. The window is kept in weatherapp-forecast-rate.json in the OS temp directory so pytest and Playwright share it across runs. Expected total: about 30 forecast requests. The rate decision (10 per minute, paced, no case removed) is unchanged.",
+    "DN-F (waits): pacing waits are computed from the oldest timestamp in the window (Python: timed Event wait; TypeScript: setTimeout with the computed delta). The lock retry (DN-Q) is a bounded poll of 25 ms, limited to 10 s, not a wait for application state. A reviewer may read these timed waits as sleeps; none is a fixed wait for the SUT.",
+    "DN-G (shared config): automation/ui/playwright.config.ts forces WEATHER_API_KEY and OPENWEATHER_API_KEY to DEMO_MODE as conftest.py does; an existing value is replaced. It sets workers: 1, timeout: 180000 (paced tests), expect.timeout: 75000 (a paced forecast renders inside the page, see DN-O) and use.locale: en-US (card date format, see DN-P). No package.json change was needed.",
+    "DN-H (TC-026 host check): the test records every request and fails on any openweathermap.org subdomain request. The bare icon host (SUT script.js L104) is excluded. The upstream API host named in SUT forecast_service.py L20 is matched by the subdomain rule, so the host name is not written in code and the checker live-host literal rule does not fire. Requests to other openweathermap hosts are aborted by the route in utils/externalHosts.ts, so no live call is made, and they are still recorded, so the check fails. The check only observes; it makes no call of its own.",
+    "DN-I (TC-022): the current weather card has no role or data-testid. It is located by its element id #weatherResult (templates/index.html L34), which is stable and is not a position. The forecast section is compared with the whole card. Layout is read after two consecutive equal reads (smooth scroll, script.js L195), with no fixed wait. A data-testid on the card in the SUT would remove the id dependency; the SUT is not changed here.",
+    "DN-J (demo keys and client settings): both suites set WEATHER_API_KEY and OPENWEATHER_API_KEY to DEMO_MODE. The SUT must be started in demo mode; the tests cannot check it. Base URL: WEATHERAPP_BASE_URL, default http://127.0.0.1:5000. Client request timeout 10 s is a test setting, not from the case file.",
+    "DN-K (not automated, from review): the medium finding on plan Scenarios 4 to 6 (daily high and low from slots, condition from the most severe slot, five-day cap; AC2, AC8) has no case, so there is nothing to automate. The only daily min/max check, TC-008, runs on static demo data. Also not automated: the generic upstream error path ('Unable to load forecast...') and the empty UI search ('Please enter a city name'). These are case-author items.",
+    "DN-L (not run live): this round checked tsc --noEmit in automation/ui, flake8 on automation/api, pytest --collect-only for automation/api, and the Python pacing fail-closed paths on scratch state files. No live run was made against the SUT; a live run would send about 30 paced forecast requests.",
+    "DN-M (not automated, not_tested_demo_mode): TC-037 to TC-042 are excluded, status not_tested_demo_mode. See the case file decisions_needed DN-03, DN-04 and DN-05.",
+    "DN-N (icon host, review finding 4): the browser never reaches the live icon host. utils/externalHosts.ts answers requests to the bare icon host (/img/...) with a local 1x1 PNG and aborts other openweathermap.org hosts. WeatherPage.open() registers these routes before navigation. The icon src attributes are still checked as URLs.",
+    "DN-O (gate ordering, review finding 6): decision: the forecast slot is taken at the moment the forecast request is sent. utils/forecastRateGate.ts gatePageForecastRequests routes /api/forecast/** and takes the slot in the route handler just before route.continue(), so the window counts the forecast request itself, not the earlier /weather round trip. The 1 s margin covers the gap between taking the slot and the send to the server, which is milliseconds in demo mode. Rejected alternative: acquiring before the search, which counts the wrong request and leaves the send time unbounded. Trade-off: a paced forecast can wait up to about one window inside the page, so expect.timeout is 75 s. Explicit acquireForecastSlot() calls remain only for requests made through the Playwright request fixture (TC-007 API part) and the pytest forecast_call fixture.",
+    "DN-P (TC-028 date and temperature): the card shows the date as month and day only (SUT static/script.js L133-139), so the year 2026 of the case (2026-08-06) is not on the card. The spec asserts 'Aug 6' with the locale pinned to en-US. The temperature check is an exact match on the element text '30° / 26°C' (script.js L107). The day heading Thursday is asserted as the h3.",
+    "DN-Q (pacing state, fail closed): reads and writes of the pacing state run under an exclusive lock file (weatherapp-forecast-rate.lock, created with O_EXCL, removed in finally) with a bounded retry of 10 s. A read error, a corrupt file, or a file that is not a list of timestamps raises (PacingStateError) and never resets the window. A lock left by a crashed run also raises after 10 s. Delete the state file or the lock file only when no test run is active.",
+    "DN-R (shared constants, review finding 9): ICON_BASE, ICON_HOST and the London and Mumbai condition and icon lists are in automation/ui/utils/demoData.ts and imported by both UI specs. Neither spec defines them.",
+    "DN-S (pacing unit, review round 2 finding 1): the shared pacing file weatherapp-forecast-rate.json (OS temp directory) now has the format {\"unit\": \"ms\", \"version\": 1, \"stamps\": [...]}. automation/api/forecast_rate.py and automation/ui/utils/forecastRateGate.ts both read and write epoch milliseconds (time.time() * 1000 and Date.now()). A file without the marker, in another unit, in another version, or in the old bare-list format raises PacingStateError and is never read or overwritten. A state file left by the previous round must be deleted once, when no test run is active. The 10 requests per rolling 60 s rule and the 1 s margin are unchanged. The cross-runner check was run in a scratch folder outside the repo (25 checks: pytest write read by the gate, gate write read by pytest, expiry in ms, fail-closed for seconds, old list and wrong version). No scratch file is in the repo.",
+    "DN-T (city input locator, review round 2 finding 4): the SUT city input (src/weather_app/templates/index.html L20) has no label, aria-label or data-testid. It has id cityInput and a placeholder. automation/ui/pages/weather.page.ts locates it by its placeholder text (not by role textbox alone). The SUT is not changed. If the SUT later adds a label, aria-label or data-testid, the locator should move to it.",
+    "DN-U (lock poll interval, shared pacing): the bounded lock retry polls every 25 ms (automation/api/forecast_rate.py LOCK_POLL_S, automation/ui/utils/forecastRateGate.ts LOCK_POLL_MS) until the lock is free, for at most 10 s. This is a fixed poll interval, not a wait for the SUT, but the round 2 constraint allows only computed-deadline waits. It is kept and listed for a decision: accept it, or replace it with a wait computed from the lock deadline.",
+    "DN-V (manifest scope, review round 2 finding 3): automation/ui/tsconfig.json (@framework alias used by both UI specs), automation/ui/package.json (scripts and pinned devDependencies) and automation/ui/package-lock.json (locked versions of the same packages) are listed with case_ids []. The API test files import nothing from outside the ticket folder other than conftest.py, forecast_rate.py and latency.py, which are already listed. The UI specs import pages/weather.page.ts, utils/demoData.ts, utils/externalHosts.ts, utils/networkLog.ts and utils/forecastRateGate.ts, which are all listed.",
+    "DEFERRED (user decision): TC-034 to TC-036 code commented out until DN-A (latency method) is decided."
+  ],
+  "deferred": [
+    {
+      "case_id": "EPMCDMETST-60427-TC-034",
+      "reason": "Latency measurement method undecided (DN-A). Automation code commented out; case stays planned."
+    },
+    {
+      "case_id": "EPMCDMETST-60427-TC-035",
+      "reason": "Latency measurement method undecided (DN-A). Automation code commented out; case stays planned."
+    },
+    {
+      "case_id": "EPMCDMETST-60427-TC-036",
+      "reason": "Latency measurement method undecided (DN-A). Automation code commented out; case stays planned."
+    }
+  ]
+}

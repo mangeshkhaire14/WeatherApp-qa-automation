@@ -13,3 +13,8 @@ logs/
 
 # Personal Claude Code settings (not shared)
 .claude/settings.local.json
+
+# Playwright / Node (automation/ui)
+automation/ui/node_modules/
+automation/ui/test-results/
+automation/ui/playwright-report/

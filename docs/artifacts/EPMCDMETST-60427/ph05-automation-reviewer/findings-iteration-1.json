@@ -1,0 +1,94 @@
+[
+  {
+    "severity": "medium",
+    "finding": "TC-022 checks the section position against the bottom of the 'Wind Speed' label span rather than the weather card, and reads two boundingBox values in sequence while the smooth scroll started by script.js L195 may still be running, so the check can flake and can pass when the section overlaps the card's lower part.",
+    "source_refs": [
+      "EPMCDMETST-60427-TC-022",
+      "automation/ui/tests/EPMCDMETST-60427/forecast-cards.spec.ts"
+    ]
+  },
+  {
+    "severity": "medium",
+    "finding": "TC-027 orders the forecast request after the /weather response with weatherOkIndex, which returns -1 when no 200 /weather response is recorded, so the toBeLessThan check passes even when the case's required successful current-weather response is missing.",
+    "source_refs": [
+      "EPMCDMETST-60427-TC-027",
+      "automation/ui/tests/EPMCDMETST-60427/forecast-search.spec.ts"
+    ]
+  },
+  {
+    "severity": "medium",
+    "finding": "TC-034, TC-035 and TC-036 are skipped stubs whose function bodies contain no assertion, so the skip hides the missing check; the stubs must get an assertion body when DN-A is resolved.",
+    "source_refs": [
+      "EPMCDMETST-60427-TC-034",
+      "EPMCDMETST-60427-TC-035",
+      "EPMCDMETST-60427-TC-036",
+      "automation/api/tests/EPMCDMETST-60427/test_forecast_latency.py"
+    ]
+  },
+  {
+    "severity": "low",
+    "finding": "UI specs let the browser fetch card icons from the live openweathermap.org icon host on every rendered search, with no routing to a stub, while TC-001's precondition says no call to OpenWeatherMap is made during the run.",
+    "source_refs": [
+      "EPMCDMETST-60427-TC-001",
+      "EPMCDMETST-60427-TC-026",
+      "automation/ui/tests/EPMCDMETST-60427/forecast-cards.spec.ts",
+      "automation/ui/tests/EPMCDMETST-60427/forecast-search.spec.ts"
+    ]
+  },
+  {
+    "severity": "low",
+    "finding": "The pacing window in automation/api/forecast_rate.py and automation/ui/utils/forecastRateGate.ts is read and rewritten without a cross-process lock, and a read error or corrupt file resets the window to empty, so concurrent pytest and Playwright runs or a damaged file can exceed 10 requests per minute.",
+    "source_refs": [
+      "automation/api/forecast_rate.py",
+      "automation/ui/utils/forecastRateGate.ts"
+    ]
+  },
+  {
+    "severity": "low",
+    "finding": "The Playwright gate acquires its slot before the search, but the forecast request is sent only after the /weather round trip, so the 1 s margin in automation/ui/utils/forecastRateGate.ts covers only that gap (fine in demo mode, not guaranteed for slower responses) for the page-driven calls in automation/ui/tests/EPMCDMETST-60427/forecast-search.spec.ts.",
+    "source_refs": [
+      "EPMCDMETST-60427-TC-028",
+      "automation/ui/utils/forecastRateGate.ts",
+      "automation/ui/tests/EPMCDMETST-60427/forecast-search.spec.ts"
+    ]
+  },
+  {
+    "severity": "low",
+    "finding": "automation/ui/playwright.config.ts keeps any existing WEATHER_API_KEY and OPENWEATHER_API_KEY from the environment (nullish fallback), whereas automation/api/conftest.py always forces DEMO_MODE, so the demo-key rule is enforced in only one of the two suites.",
+    "source_refs": [
+      "automation/ui/playwright.config.ts",
+      "automation/api/conftest.py"
+    ]
+  },
+  {
+    "severity": "low",
+    "finding": "TC-028 checks only the first Mumbai card's day name, condition, icon and temperatures and never asserts the five-card count or the card date 2026-08-06 that the case expected, and its getByText('30°', { exact: false }) matches by substring.",
+    "source_refs": [
+      "EPMCDMETST-60427-TC-028",
+      "automation/ui/tests/EPMCDMETST-60427/forecast-search.spec.ts"
+    ]
+  },
+  {
+    "severity": "low",
+    "finding": "ICON_BASE and the London condition list are defined separately in forecast-cards.spec.ts and forecast-search.spec.ts instead of living in one shared module under automation/ui/pages or automation/ui/utils.",
+    "source_refs": [
+      "automation/ui/tests/EPMCDMETST-60427/forecast-cards.spec.ts",
+      "automation/ui/tests/EPMCDMETST-60427/forecast-search.spec.ts"
+    ]
+  },
+  {
+    "severity": "info",
+    "finding": "The pacing window is file-based shared state across tests and runs; this is the settled design, and waits are bounded by the computed deadline, so no flake is found from the sharing itself.",
+    "source_refs": [
+      "automation/api/forecast_rate.py",
+      "automation/ui/utils/forecastRateGate.ts"
+    ]
+  },
+  {
+    "severity": "info",
+    "finding": "The page object locates the city input by role 'textbox' with no accessible name, which is unique on this page but would break silently if a second textbox were added.",
+    "source_refs": [
+      "automation/ui/pages/weather.page.ts"
+    ]
+  }
+]
